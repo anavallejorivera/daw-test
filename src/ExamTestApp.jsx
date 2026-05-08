@@ -1155,9 +1155,128 @@ const ExamTestApp = () => {
               explanation: "El estilo directo (Direct speech) es aquel en el que reproducimos las palabras literales que alguien ha dicho utilizando comillas (quotation marks). El estilo indirecto (Reported/Indirect speech) cuenta lo dicho sin reproducir las palabras exactas y sin comillas."
             }
           ]
-        }
+        },
+        unidad7: {
+  name: "Unidad 1: Vocabulary Computers and peripherals",
+  questions: [
+    {
+      q: "What part of the computer is known as its “brain”?",
+      options: [
+        "RAM",
+        "CPU",
+        "Hard drive",
+        "Graphics card"
+      ],
+      correct: 1,
+      explanation: "La CPU (Central Processing Unit) se conoce como el “cerebro” del ordenador porque procesa instrucciones y controla muchas de las operaciones principales del sistema."
+    },
+    {
+      q: "Which device is an example of an input device?",
+      options: [
+        "Monitor",
+        "Printer",
+        "Keyboard",
+        "Speaker"
+      ],
+      correct: 2,
+      explanation: "El teclado es un dispositivo de entrada porque permite introducir información y comandos en el ordenador. El monitor, la impresora y el altavoz son dispositivos de salida."
+    },
+    {
+      q: "What is the function of RAM in a computer?",
+      options: [
+        "Store permanent data",
+        "Display images",
+        "Store temporary working data",
+        "Provide internet access"
+      ],
+      correct: 2,
+      explanation: "La memoria RAM almacena datos temporales que el ordenador está usando en ese momento. No guarda información de forma permanente, ya que su contenido se pierde al apagar el equipo."
+    },
+    {
+      q: "Which of the following is a portable computer with a touchscreen?",
+      options: [
+        "Mainframe",
+        "Tablet",
+        "Desktop computer",
+        "Supercomputer"
+      ],
+      correct: 1,
+      explanation: "Una tablet es un ordenador portátil con pantalla táctil. Está diseñada para usarse fácilmente con los dedos o con un lápiz digital."
+    },
+    {
+      q: "A _____________ is a device that shows output from a computer.",
+      options: [
+        "Microphone",
+        "Monitor",
+        "Mouse",
+        "Scanner"
+      ],
+      correct: 1,
+      explanation: "Un monitor es un dispositivo de salida porque muestra información visual generada por el ordenador, como texto, imágenes, vídeos o ventanas de programas."
+    },
+    {
+      q: "Which type of computer is used for scientific research and can do millions of calculations per second?",
+      options: [
+        "Smartphone",
+        "Supercomputer",
+        "Workstation",
+        "Laptop"
+      ],
+      correct: 1,
+      explanation: "Un superordenador se utiliza para tareas muy complejas, como investigación científica, simulaciones o cálculos masivos, porque puede realizar millones o incluso más operaciones por segundo."
+    },
+    {
+      q: "What is a smartwatch mainly used for?",
+      options: [
+        "Graphic design",
+        "Weather forecasting",
+        "Communication and health tracking",
+        "Video editing"
+      ],
+      correct: 2,
+      explanation: "Un smartwatch se usa principalmente para comunicación, notificaciones y seguimiento de la salud, como medir pasos, frecuencia cardíaca o actividad física."
+    },
+    {
+      q: "Which of these is not an input device?",
+      options: [
+        "Game controller",
+        "Scanner",
+        "Webcam",
+        "Projector"
+      ],
+      correct: 3,
+      explanation: "Un proyector no es un dispositivo de entrada, sino de salida, porque muestra la información del ordenador en una pantalla o superficie. El mando, el escáner y la webcam introducen datos en el sistema."
+    },
+    {
+      q: "What kind of peripheral is a USB flash drive?",
+      options: [
+        "Input",
+        "Output",
+        "Input/Output",
+        "None"
+      ],
+      correct: 2,
+      explanation: "Una memoria USB es un periférico de entrada y salida porque permite guardar datos en ella y también leer datos desde ella."
+    },
+    {
+      q: "The device that cools down the CPU is called:",
+      options: [
+        "Power supply",
+        "Heat sink",
+        "Graphics card",
+        "Motherboard"
+      ],
+      correct: 1,
+      explanation: "El heat sink o disipador de calor ayuda a enfriar la CPU absorbiendo y dispersando el calor que produce durante su funcionamiento."
+    }
+  ]
+}
+  
+        
       }
     },
+
+    
     
     asignatura2: {
       name: "Ampliación y planificación de empresas",
