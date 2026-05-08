@@ -1270,8 +1270,123 @@ const ExamTestApp = () => {
       explanation: "El heat sink o disipador de calor ayuda a enfriar la CPU absorbiendo y dispersando el calor que produce durante su funcionamiento."
     }
   ]
+},
+
+unidad8: {
+  name: "Unidad 2: Vocabulary Operating systems and softwares",
+  questions: [
+    {
+      q: "What is the main function of an operating system?",
+      options: [
+        "To play games",
+        "To clean the screen",
+        "To scan for viruses",
+        "To control memory and programs"
+      ],
+      correct: 3,
+      explanation: "La función principal de un sistema operativo es gestionar los recursos del ordenador, como la memoria, los programas, los archivos y los dispositivos. También permite que el usuario interactúe con el equipo."
+    },
+    {
+      q: "Which of the following is a free and open-source operating system?",
+      options: [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Photoshop"
+      ],
+      correct: 2,
+      explanation: "Linux es un sistema operativo libre y de código abierto. Esto significa que se puede usar, estudiar, modificar y compartir. Windows y macOS son sistemas propietarios, y Photoshop es un programa de edición de imágenes, no un sistema operativo."
+    },
+    {
+      q: "What type of software is Microsoft Word?",
+      options: [
+        "Application software",
+        "System software",
+        "Programming software",
+        "Antivirus software"
+      ],
+      correct: 0,
+      explanation: "Microsoft Word es software de aplicación porque está diseñado para realizar una tarea concreta para el usuario: crear, editar y guardar documentos de texto."
+    },
+    {
+      q: "Which software license allows you to change and share the software but must include the source code and same license?",
+      options: [
+        "BSD",
+        "GPL",
+        "Single-user license",
+        "Trialware"
+      ],
+      correct: 1,
+      explanation: "La licencia GPL permite modificar y compartir el software, pero exige que se incluya el código fuente y que las versiones derivadas mantengan la misma licencia."
+    },
+    {
+      q: "What is “trialware”?",
+      options: [
+        "Software you can use forever for free",
+        "Software you pay for every month",
+        "Software free for a short time",
+        "Software used in public libraries"
+      ],
+      correct: 2,
+      explanation: "El trialware es software que se puede usar gratis durante un periodo limitado de tiempo. Después de ese periodo, normalmente hay que pagar para seguir usándolo."
+    },
+    {
+      q: "What does the term “proprietary software” mean?",
+      options: [
+        "Free to modify",
+        "Free to distribute",
+        "Always open source",
+        "Owned and restricted"
+      ],
+      correct: 3,
+      explanation: "El software propietario pertenece a una empresa o autor y tiene restricciones de uso, modificación o distribución. Normalmente no permite acceder libremente al código fuente."
+    },
+    {
+      q: "Which of these is an example of programming software?",
+      options: [
+        "Microsoft Excel",
+        "Visual Studio Code",
+        "Mozilla Firefox",
+        "Zoom"
+      ],
+      correct: 1,
+      explanation: "Visual Studio Code es un ejemplo de software de programación porque se utiliza para escribir, editar y trabajar con código. Excel, Firefox y Zoom son aplicaciones para otras tareas."
+    },
+    {
+      q: "What does “public domain” software mean?",
+      options: [
+        "You can’t share it",
+        "You must buy a license",
+        "No copyright, free to use",
+        "Only used by government"
+      ],
+      correct: 2,
+      explanation: "El software de dominio público no tiene derechos de autor activos o el autor ha renunciado a ellos. Por eso se puede usar, copiar, modificar y compartir libremente."
+    },
+    {
+      q: "What kind of software is free to use, but you can’t study or change the code?",
+      options: [
+        "Freeware",
+        "Trialware",
+        "Freemium",
+        "Open source"
+      ],
+      correct: 0,
+      explanation: "El freeware es software que se puede usar gratis, pero normalmente no permite acceder al código fuente, estudiarlo o modificarlo. Por eso no es lo mismo que el software de código abierto."
+    },
+    {
+      q: "Which license allows a company to install the software on many computers?",
+      options: [
+        "Single-user license",
+        "Trialware",
+        "Subscription license",
+        "Volume license"
+      ],
+      correct: 3,
+      explanation: "Una licencia por volumen permite a una empresa, organización o institución instalar el software en varios ordenadores con una misma licencia o acuerdo."
+    }
+  ]
 }
-  
         
       }
     },
