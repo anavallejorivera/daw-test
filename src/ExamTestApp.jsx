@@ -1386,8 +1386,8 @@ unidad8: {
       explanation: "Una licencia por volumen permite a una empresa, organización o institución instalar el software en varios ordenadores con una misma licencia o acuerdo."
     }
   ]
-,
-}
+
+},
 unidad9: {
   name: "Unidad 3: Vocabulary Word processing tools and keyboards",
   questions: [
@@ -1847,12 +1847,7 @@ unidad12: {
       explanation: "La programación en Java es una hard skill porque es una habilidad técnica específica que se puede aprender, practicar y medir. Problem-solving, teamwork y punctuality son soft skills."
     }
   ]
-}
-
-
-
-
-        
+}   
       }
     },
 
