@@ -1386,7 +1386,472 @@ unidad8: {
       explanation: "Una licencia por volumen permite a una empresa, organización o institución instalar el software en varios ordenadores con una misma licencia o acuerdo."
     }
   ]
+,
 }
+unidad9: {
+  name: "Unidad 3: Vocabulary Word processing tools and keyboards",
+  questions: [
+    {
+      q: "What part of the computer is known as its “brain”?",
+      options: [
+        "RAM",
+        "CPU",
+        "Hard drive",
+        "Graphics card"
+      ],
+      correct: 1,
+      explanation: "La CPU (Central Processing Unit) se conoce como el “cerebro” del ordenador porque procesa instrucciones y controla muchas de las operaciones principales del sistema."
+    },
+    {
+      q: "Which device is an example of an input device?",
+      options: [
+        "Monitor",
+        "Printer",
+        "Keyboard",
+        "Speaker"
+      ],
+      correct: 2,
+      explanation: "El teclado es un dispositivo de entrada porque permite introducir información y comandos en el ordenador. El monitor, la impresora y el altavoz son dispositivos de salida."
+    },
+    {
+      q: "What is the function of RAM in a computer?",
+      options: [
+        "Store permanent data",
+        "Display images",
+        "Store temporary working data",
+        "Provide internet access"
+      ],
+      correct: 2,
+      explanation: "La memoria RAM almacena datos temporales que el ordenador está usando en ese momento. No guarda información de forma permanente, ya que su contenido se pierde al apagar el equipo."
+    },
+    {
+      q: "Which of the following is a portable computer with a touchscreen?",
+      options: [
+        "Mainframe",
+        "Tablet",
+        "Desktop computer",
+        "Supercomputer"
+      ],
+      correct: 1,
+      explanation: "Una tablet es un ordenador portátil con pantalla táctil. Está diseñada para usarse fácilmente con los dedos o con un lápiz digital."
+    },
+    {
+      q: "A _____________ is a device that shows output from a computer.",
+      options: [
+        "Microphone",
+        "Monitor",
+        "Mouse",
+        "Scanner"
+      ],
+      correct: 1,
+      explanation: "Un monitor es un dispositivo de salida porque muestra información visual generada por el ordenador, como texto, imágenes, vídeos o ventanas de programas."
+    },
+    {
+      q: "Which type of computer is used for scientific research and can do millions of calculations per second?",
+      options: [
+        "Smartphone",
+        "Supercomputer",
+        "Workstation",
+        "Laptop"
+      ],
+      correct: 1,
+      explanation: "Un superordenador se utiliza para tareas muy complejas, como investigación científica, simulaciones o cálculos masivos, porque puede realizar millones o incluso más operaciones por segundo."
+    },
+    {
+      q: "What is a smartwatch mainly used for?",
+      options: [
+        "Graphic design",
+        "Weather forecasting",
+        "Communication and health tracking",
+        "Video editing"
+      ],
+      correct: 2,
+      explanation: "Un smartwatch se usa principalmente para comunicación, notificaciones y seguimiento de la salud, como medir pasos, frecuencia cardíaca o actividad física."
+    },
+    {
+      q: "Which of these is not an input device?",
+      options: [
+        "Game controller",
+        "Scanner",
+        "Webcam",
+        "Projector"
+      ],
+      correct: 3,
+      explanation: "Un proyector no es un dispositivo de entrada, sino de salida, porque muestra la información del ordenador en una pantalla o superficie. El mando, el escáner y la webcam introducen datos en el sistema."
+    },
+    {
+      q: "What kind of peripheral is a USB flash drive?",
+      options: [
+        "Input",
+        "Output",
+        "Input/Output",
+        "None"
+      ],
+      correct: 2,
+      explanation: "Una memoria USB es un periférico de entrada y salida porque permite guardar datos en ella y también leer datos desde ella."
+    },
+    {
+      q: "The device that cools down the CPU is called:",
+      options: [
+        "Power supply",
+        "Heat sink",
+        "Graphics card",
+        "Motherboard"
+      ],
+      correct: 1,
+      explanation: "El heat sink o disipador de calor ayuda a enfriar la CPU absorbiendo y dispersando el calor que produce durante su funcionamiento."
+    }
+  ]
+},
+unidad10: {
+  name: "Unidad 4: Vocabulary The Internet and Networks",
+  questions: [
+    {
+      q: "What is the Internet?",
+      options: [
+        "A type of browser",
+        "A language for websites",
+        "A type of software",
+        "A global network of connected computers and devices"
+      ],
+      correct: 3,
+      explanation: "Internet es una red global de ordenadores, servidores y dispositivos conectados entre sí. Permite compartir información, comunicarse y acceder a servicios en línea."
+    },
+    {
+      q: "What does WWW stand for?",
+      options: [
+        "World Web Window",
+        "Wide Web World",
+        "World Wide Web",
+        "Web Wireless World"
+      ],
+      correct: 2,
+      explanation: "WWW significa 'World Wide Web'. Es el sistema de páginas web y sitios web al que accedemos normalmente mediante un navegador."
+    },
+    {
+      q: "What is the function of a web browser?",
+      options: [
+        "To create websites",
+        "To access and view websites",
+        "To format documents",
+        "To control computer memory"
+      ],
+      correct: 1,
+      explanation: "Un navegador web sirve para acceder a páginas web y visualizarlas. Ejemplos de navegadores son Google Chrome, Mozilla Firefox, Microsoft Edge y Safari."
+    },
+    {
+      q: "Which of the following is a characteristic of a LAN (Local Area Network)?",
+      options: [
+        "Connects computers in a small area like a school",
+        "Used only for mobile devices",
+        "Covers a whole country",
+        "Slower than WANs"
+      ],
+      correct: 0,
+      explanation: "Una LAN (Local Area Network) conecta ordenadores y dispositivos en un área pequeña, como una casa, una oficina o un centro educativo."
+    },
+    {
+      q: "What is a hyperlink?",
+      options: [
+        "A website address",
+        "A type of network",
+        "A clickable link that takes you to another web page",
+        "A tool to check internet speed"
+      ],
+      correct: 2,
+      explanation: "Un hyperlink o hipervínculo es un enlace en el que se puede hacer clic para ir a otra página web, documento, sección o recurso en línea."
+    },
+    {
+      q: "What does HTML do?",
+      options: [
+        "Connects to networks",
+        "Formats and displays web pages",
+        "Downloads apps",
+        "Creates user accounts"
+      ],
+      correct: 1,
+      explanation: "HTML es el lenguaje básico usado para estructurar y mostrar el contenido de las páginas web, como textos, imágenes, enlaces y títulos."
+    },
+    {
+      q: "What is the purpose of a server in a client-server network?",
+      options: [
+        "To print documents",
+        "To browse the internet",
+        "To delete files from clients",
+        "To store and share resources with clients"
+      ],
+      correct: 3,
+      explanation: "En una red cliente-servidor, el servidor proporciona recursos o servicios a otros equipos llamados clientes. Por ejemplo, puede almacenar archivos, páginas web o bases de datos."
+    },
+    {
+      q: "Which of these is a phrasal verb that means “turn off a computer”?",
+      options: [
+        "Shut down",
+        "Scroll down",
+        "Sign up",
+        "Plug in"
+      ],
+      correct: 0,
+      explanation: "El phrasal verb 'shut down' significa apagar un ordenador o cerrar un sistema. 'Scroll down' significa desplazarse hacia abajo, 'sign up' registrarse y 'plug in' enchufar."
+    },
+    {
+      q: "What does “back up” mean in computing?",
+      options: [
+        "Fix a broken device",
+        "Log into a website",
+        "Copy data to prevent loss",
+        "Connect to Wi-Fi"
+      ],
+      correct: 2,
+      explanation: "En informática, 'back up' significa hacer una copia de seguridad de los datos para evitar perderlos si ocurre un problema con el dispositivo o el sistema."
+    },
+    {
+      q: "What is the difference between the Internet and the WWW?",
+      options: [
+        "The WWW is faster",
+        "The Internet is the global network; the WWW is the system of websites",
+        "They are the same thing",
+        "The WWW works without the Internet"
+      ],
+      correct: 1,
+      explanation: "Internet es la red global que conecta dispositivos y servidores. La WWW, o World Wide Web, es uno de los servicios que funciona sobre Internet y permite acceder a sitios y páginas web."
+    }
+  ]
+},
+unidad11: {
+  name: "Unidad 5: Vocabulary Cybersecurity and cybercrime",
+  questions: [
+    {
+      q: "What is cybersecurity?",
+      options: [
+        "A type of programming language",
+        "Protection of systems and data from digital attacks",
+        "A type of software for editing images",
+        "Sharing information online"
+      ],
+      correct: 1,
+      explanation: "La ciberseguridad consiste en proteger sistemas, redes, dispositivos y datos frente a ataques digitales, accesos no autorizados o robos de información."
+    },
+    {
+      q: "What is malware?",
+      options: [
+        "A password manager",
+        "A legal software tool",
+        "Software designed to harm or damage a system",
+        "A social media app"
+      ],
+      correct: 2,
+      explanation: "El malware es software malicioso diseñado para dañar, alterar, bloquear o acceder sin permiso a un sistema informático."
+    },
+    {
+      q: "What does the term “phishing” refer to?",
+      options: [
+        "Catching computer viruses",
+        "Cleaning your hard drive",
+        "Encrypting files",
+        "Sending fake emails to steal personal data"
+      ],
+      correct: 3,
+      explanation: "El phishing es una técnica de engaño en la que se envían mensajes o correos falsos para conseguir datos personales, contraseñas o información bancaria."
+    },
+    {
+      q: "What is a firewall?",
+      options: [
+        "A program that increases internet speed",
+        "A hardware device only used in offices",
+        "A tool to block unauthorized access to a network",
+        "A browser plugin"
+      ],
+      correct: 2,
+      explanation: "Un firewall o cortafuegos controla el tráfico de red y ayuda a bloquear accesos no autorizados, protegiendo el sistema o la red."
+    },
+    {
+      q: "What is a strong password?",
+      options: [
+        "A combination of letters, numbers, and symbols",
+        "A password that is very short",
+        "A password with your name and birthday",
+        "The same password used everywhere"
+      ],
+      correct: 0,
+      explanation: "Una contraseña segura suele combinar letras mayúsculas y minúsculas, números y símbolos. Además, debe ser difícil de adivinar y no reutilizarse en varias cuentas."
+    },
+    {
+      q: "What is the goal of encryption?",
+      options: [
+        "To delete files permanently",
+        "To hide data by converting it into code",
+        "To compress files for storage",
+        "To send emails faster"
+      ],
+      correct: 1,
+      explanation: "La encriptación convierte los datos en un código para que solo puedan leerlos las personas autorizadas que tengan la clave o el método correcto para descifrarlos."
+    },
+    {
+      q: "What is a hacker?",
+      options: [
+        "Someone who fixes computers",
+        "A person who creates software legally",
+        "A person who gains unauthorized access to systems",
+        "An online gamer"
+      ],
+      correct: 2,
+      explanation: "En este contexto, un hacker es una persona que accede a sistemas, redes o cuentas sin autorización. Este acceso puede poner en riesgo datos y servicios."
+    },
+    {
+      q: "What is identity theft?",
+      options: [
+        "Losing your ID card",
+        "Creating a fake account",
+        "A password reset",
+        "Stealing someone’s personal information for fraud"
+      ],
+      correct: 3,
+      explanation: "El robo de identidad ocurre cuando alguien usa información personal de otra persona, como nombre, datos bancarios o documentos, para cometer fraude."
+    },
+    {
+      q: "What does antivirus software do?",
+      options: [
+        "Detects and removes malicious software",
+        "Updates social media apps",
+        "Repairs damaged keyboards",
+        "Speeds up Wi-Fi connection"
+      ],
+      correct: 0,
+      explanation: "El software antivirus ayuda a detectar, bloquear y eliminar programas maliciosos, como virus, troyanos o spyware."
+    },
+    {
+      q: "What should you do if you receive a suspicious email?",
+      options: [
+        "Click all the links to check them",
+        "Reply with your personal information",
+        "Delete it and report it as phishing",
+        "Forward it to friends"
+      ],
+      correct: 2,
+      explanation: "Si recibes un correo sospechoso, lo más seguro es no abrir enlaces ni descargar archivos. Debes eliminarlo y, si es posible, reportarlo como phishing."
+    }
+  ]
+},
+unidad12: {
+  name: "Unidad 6: Vocabulary Information Technology Jobs",
+  questions: [
+    {
+      q: "What does a “front-end developer” mainly do?",
+      options: [
+        "Manages network connections",
+        "Repairs physical devices",
+        "Writes user manuals",
+        "Designs and codes user interfaces for websites"
+      ],
+      correct: 3,
+      explanation: "Un front-end developer se encarga principalmente de diseñar y programar la parte visible de una página web o aplicación, es decir, la interfaz con la que interactúa el usuario."
+    },
+    {
+      q: "What is the main role of a cybersecurity technician?",
+      options: [
+        "Repair printers",
+        "Design social media ads",
+        "Protect computer systems from threats",
+        "Install air conditioning"
+      ],
+      correct: 2,
+      explanation: "Un técnico de ciberseguridad protege sistemas informáticos, redes y datos frente a amenazas digitales, ataques, malware o accesos no autorizados."
+    },
+    {
+      q: "Which of these is an example of a soft skill useful in job interviews?",
+      options: [
+        "Python coding",
+        "Good communication",
+        "Adobe Illustrator",
+        "Typing speed"
+      ],
+      correct: 1,
+      explanation: "La buena comunicación es una soft skill o habilidad blanda, porque está relacionada con la forma de interactuar con otras personas. Las demás opciones son habilidades técnicas o medibles."
+    },
+    {
+      q: "What is a “cover letter”?",
+      options: [
+        "A letter that introduces yourself when applying for a job",
+        "A document to block spam",
+        "A computer error",
+        "A firewall system"
+      ],
+      correct: 0,
+      explanation: "Una cover letter o carta de presentación es un documento que acompaña al CV y sirve para presentarse, explicar el interés por un puesto y destacar habilidades relevantes."
+    },
+    {
+      q: "What should you do at the end of a job interview?",
+      options: [
+        "Leave without saying anything",
+        "Ask for money",
+        "Say “thank you” and ask about next steps",
+        "Turn off the computer"
+      ],
+      correct: 2,
+      explanation: "Al final de una entrevista de trabajo es recomendable dar las gracias y preguntar educadamente por los siguientes pasos del proceso de selección."
+    },
+    {
+      q: "What does a UX designer focus on?",
+      options: [
+        "Security systems",
+        "User experience and interface usability",
+        "Installing operating systems",
+        "Data backup"
+      ],
+      correct: 1,
+      explanation: "Un UX designer se centra en la experiencia del usuario y en que una interfaz sea fácil, útil y agradable de usar."
+    },
+    {
+      q: "What is the best way to describe your weaknesses in an interview?",
+      options: [
+        "Hide them completely",
+        "Blame others",
+        "Say you have none",
+        "Be honest and show how you’re improving"
+      ],
+      correct: 3,
+      explanation: "En una entrevista, lo mejor es hablar de una debilidad con honestidad y explicar qué estás haciendo para mejorarla. Esto muestra autoconocimiento y actitud de aprendizaje."
+    },
+    {
+      q: "What document lists your skills, experience, and education?",
+      options: [
+        "Cover letter",
+        "Report",
+        "CV or résumé",
+        "Invoice"
+      ],
+      correct: 2,
+      explanation: "Un CV o résumé es el documento que resume la formación, experiencia laboral, habilidades y otros datos relevantes de una persona para solicitar un empleo."
+    },
+    {
+      q: "What is the role of a back-end developer?",
+      options: [
+        "Design graphics",
+        "Manage the server side of websites and databases",
+        "Translate technical manuals",
+        "Install antivirus software"
+      ],
+      correct: 1,
+      explanation: "Un back-end developer trabaja en la parte interna de una web o aplicación, como servidores, bases de datos, lógica del sistema y comunicación con el front-end."
+    },
+    {
+      q: "Which of these is a hard skill for IT jobs?",
+      options: [
+        "Java programming",
+        "Problem-solving",
+        "Teamwork",
+        "Punctuality"
+      ],
+      correct: 0,
+      explanation: "La programación en Java es una hard skill porque es una habilidad técnica específica que se puede aprender, practicar y medir. Problem-solving, teamwork y punctuality son soft skills."
+    }
+  ]
+}
+
+
+
+
         
       }
     },
