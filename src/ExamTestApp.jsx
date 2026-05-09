@@ -1389,119 +1389,120 @@ unidad8: {
 },
 unidad9: {
   name: "Unidad 3: Vocabulary Word processing tools and keyboards",
-  questions: [
+ questions: [
     {
-      q: "What part of the computer is known as its “brain”?",
+      q: "What is the main function of a word processor?",
       options: [
-        "RAM",
-        "CPU",
-        "Hard drive",
-        "Graphics card"
-      ],
-      correct: 1,
-      explanation: "La CPU (Central Processing Unit) se conoce como el “cerebro” del ordenador porque procesa instrucciones y controla muchas de las operaciones principales del sistema."
-    },
-    {
-      q: "Which device is an example of an input device?",
-      options: [
-        "Monitor",
-        "Printer",
-        "Keyboard",
-        "Speaker"
+        "To browse websites",
+        "To play music",
+        "To write and edit text",
+        "To send emails"
       ],
       correct: 2,
-      explanation: "El teclado es un dispositivo de entrada porque permite introducir información y comandos en el ordenador. El monitor, la impresora y el altavoz son dispositivos de salida."
+      explanation: "La función principal de un procesador de textos es escribir, editar, dar formato y guardar documentos de texto."
     },
     {
-      q: "What is the function of RAM in a computer?",
+      q: "Which of these is not a word processor?",
       options: [
-        "Store permanent data",
-        "Display images",
-        "Store temporary working data",
-        "Provide internet access"
-      ],
-      correct: 2,
-      explanation: "La memoria RAM almacena datos temporales que el ordenador está usando en ese momento. No guarda información de forma permanente, ya que su contenido se pierde al apagar el equipo."
-    },
-    {
-      q: "Which of the following is a portable computer with a touchscreen?",
-      options: [
-        "Mainframe",
-        "Tablet",
-        "Desktop computer",
-        "Supercomputer"
-      ],
-      correct: 1,
-      explanation: "Una tablet es un ordenador portátil con pantalla táctil. Está diseñada para usarse fácilmente con los dedos o con un lápiz digital."
-    },
-    {
-      q: "A _____________ is a device that shows output from a computer.",
-      options: [
-        "Microphone",
-        "Monitor",
-        "Mouse",
-        "Scanner"
-      ],
-      correct: 1,
-      explanation: "Un monitor es un dispositivo de salida porque muestra información visual generada por el ordenador, como texto, imágenes, vídeos o ventanas de programas."
-    },
-    {
-      q: "Which type of computer is used for scientific research and can do millions of calculations per second?",
-      options: [
-        "Smartphone",
-        "Supercomputer",
-        "Workstation",
-        "Laptop"
-      ],
-      correct: 1,
-      explanation: "Un superordenador se utiliza para tareas muy complejas, como investigación científica, simulaciones o cálculos masivos, porque puede realizar millones o incluso más operaciones por segundo."
-    },
-    {
-      q: "What is a smartwatch mainly used for?",
-      options: [
-        "Graphic design",
-        "Weather forecasting",
-        "Communication and health tracking",
-        "Video editing"
-      ],
-      correct: 2,
-      explanation: "Un smartwatch se usa principalmente para comunicación, notificaciones y seguimiento de la salud, como medir pasos, frecuencia cardíaca o actividad física."
-    },
-    {
-      q: "Which of these is not an input device?",
-      options: [
-        "Game controller",
-        "Scanner",
-        "Webcam",
-        "Projector"
+        "Microsoft Word",
+        "Google Docs",
+        "LibreOffice Writer",
+        "Google Chrome"
       ],
       correct: 3,
-      explanation: "Un proyector no es un dispositivo de entrada, sino de salida, porque muestra la información del ordenador en una pantalla o superficie. El mando, el escáner y la webcam introducen datos en el sistema."
+      explanation: "Google Chrome no es un procesador de textos, sino un navegador web. Microsoft Word, Google Docs y LibreOffice Writer sí permiten crear y editar documentos de texto."
     },
     {
-      q: "What kind of peripheral is a USB flash drive?",
+      q: "What feature in a word processor helps you find spelling mistakes?",
       options: [
-        "Input",
-        "Output",
-        "Input/Output",
-        "None"
-      ],
-      correct: 2,
-      explanation: "Una memoria USB es un periférico de entrada y salida porque permite guardar datos en ella y también leer datos desde ella."
-    },
-    {
-      q: "The device that cools down the CPU is called:",
-      options: [
-        "Power supply",
-        "Heat sink",
-        "Graphics card",
-        "Motherboard"
+        "Page layout",
+        "Spell check",
+        "Bullet points",
+        "Print"
       ],
       correct: 1,
-      explanation: "El heat sink o disipador de calor ayuda a enfriar la CPU absorbiendo y dispersando el calor que produce durante su funcionamiento."
+      explanation: "La función 'spell check' o corrector ortográfico ayuda a encontrar errores de escritura y sugerir correcciones en un documento."
+    },
+    {
+      q: "What keyboard shortcut is used to copy selected text in Microsoft Word?",
+      options: [
+        "Ctrl + V",
+        "Ctrl + X",
+        "Ctrl + C",
+        "Ctrl + S"
+      ],
+      correct: 2,
+      explanation: "El atajo Ctrl + C se usa para copiar el texto seleccionado. Ctrl + V sirve para pegar, Ctrl + X para cortar y Ctrl + S para guardar."
+    },
+    {
+      q: "Which shortcut opens the “Save As” dialog box?",
+      options: [
+        "Ctrl + G",
+        "Ctrl + S",
+        "F12",
+        "Ctrl + A"
+      ],
+      correct: 2,
+      explanation: "En Microsoft Word, la tecla F12 abre el cuadro de diálogo 'Save As' o 'Guardar como', que permite guardar el documento con otro nombre, ubicación o formato."
+    },
+    {
+      q: "Which of these symbols is commonly used in email addresses?",
+      options: [
+        "#",
+        "@",
+        "%",
+        "^"
+      ],
+      correct: 1,
+      explanation: "El símbolo @, llamado 'at' en inglés o arroba en español, se utiliza en las direcciones de correo electrónico para separar el nombre de usuario del dominio."
+    },
+    {
+      q: "Which key combination inserts a footnote in Microsoft Word?",
+      options: [
+        "Ctrl + Alt + P",
+        "Ctrl + Alt + K",
+        "Ctrl + Alt + D",
+        "Ctrl + Alt + F"
+      ],
+      correct: 3,
+      explanation: "En Microsoft Word, la combinación Ctrl + Alt + F inserta una nota al pie o 'footnote' en el documento."
+    },
+    {
+      q: "Which of the following lets you add a picture to a document?",
+      options: [
+        "Font settings",
+        "Page number",
+        "Insert image",
+        "Bullet list"
+      ],
+      correct: 2,
+      explanation: "La opción 'Insert image' permite añadir una imagen o fotografía dentro de un documento."
+    },
+    {
+      q: "What does the keyboard shortcut Ctrl + Z do?",
+      options: [
+        "Copy",
+        "Paste",
+        "Undo",
+        "Redo"
+      ],
+      correct: 2,
+      explanation: "El atajo Ctrl + Z sirve para deshacer la última acción realizada. Es útil cuando se quiere corregir rápidamente un cambio."
+    },
+    {
+      q: "Which of these symbols is called an ampersand?",
+      options: [
+        "&",
+        "*",
+        "^",
+        "#"
+      ],
+      correct: 0,
+      explanation: "El símbolo & se llama 'ampersand' en inglés. Se utiliza para representar la palabra 'and', que significa 'y'."
     }
   ]
 },
+
 unidad10: {
   name: "Unidad 4: Vocabulary The Internet and Networks",
   questions: [
