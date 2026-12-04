@@ -809,6 +809,601 @@ const semestral = [
   u8[9],
 ];
 
+// ---------------------------------------------------------------- Extras (27)
+// Preguntas nuevas sobre temas de los apuntes que no aparecían en los tests anteriores.
+// Orden: U1 a U10. Las marcadas "(conocimiento general)" no figuran en los resúmenes.
+// Reparte la posición de la respuesta correcta (rota las opciones) para que no sea siempre B o C.
+let qxCount = 0;
+const QX = (q, opts, correct, why) => {
+  const target = [2, 0, 3, 1, 3, 2, 1, 0][qxCount++ % 8];
+  const shift = (correct - target + 4) % 4;
+  return Q(q, opts.map((_, i) => opts[(i + shift) % 4]), target, why);
+};
+
+const extras = [
+  // U1
+  QX("¿Qué puertos tienen reservados por defecto los protocolos HTTP y HTTPS?", [
+    "21 y 22",
+    "80 y 553",
+    "80 y 443",
+    "8080 y 8443",
+  ], 2, "HTTP usa el puerto 80 y HTTPS el 443 en la lista de puertos bien conocidos. (Dato de conocimiento general: el libro de U1 escribe 553 por error.)"),
+  QX("¿Qué incluye el paquete XAMPP?", [
+    "IIS, SQL Server y ASP",
+    "Apache, MySQL (MariaDB), PHP y Perl",
+    "Tomcat, Oracle y Java",
+    "Nginx, PostgreSQL y Python",
+  ], 1, "XAMPP incluye un servidor web Apache con PHP y Perl, y un servidor de base de datos MySQL (ahora MariaDB). La combinación IIS, SQL Server y ASP corresponde a WISA."),
+  QX("¿Qué servidor de aplicaciones se utiliza para ejecutar aplicaciones Java (servlets)?", [
+    "Apache con el módulo PHP",
+    "Tomcat",
+    "XAMPP",
+    "phpMyAdmin",
+  ], 1, "Para Java se usa un contenedor web como Tomcat, mientras que para PHP se usa Apache con el módulo PHP."),
+  // U2
+  QX("¿Qué diferencia hay entre include y require en PHP?", [
+    "Ninguna, son idénticos.",
+    "Si el fichero no existe, require produce un error fatal e include solo un aviso.",
+    "include solo sirve para HTML y require solo para PHP.",
+    "require solo puede usarse una vez por script.",
+  ], 1, "Ambos introducen un fichero en el script. La diferencia es cómo gestionan el fallo: require detiene el script con un error fatal e include continúa con un aviso. (Detalle de conocimiento general: los apuntes solo citan ambas sentencias.)"),
+  QX("¿Qué hace la sentencia $a = &$b; en PHP?", [
+    "Copia el valor de $b en $a.",
+    "Compara si $a y $b son idénticas.",
+    "Asigna $b a $a por referencia.",
+    "Declara $a como constante.",
+  ], 2, "La asignación por referencia utiliza el operador ampersand: $a pasa a ser otro nombre de la misma variable. La asignación normal, $a = $b;, se hace por copia."),
+  QX("¿Qué modificador de visibilidad permite usar un atributo dentro de la propia clase y de sus clases derivadas, pero no desde fuera?", [
+    "public",
+    "private",
+    "protected",
+    "static",
+  ], 2, "protected permite el acceso desde la propia clase, las derivadas y las antecesoras. public permite el acceso desde dentro y fuera, y private solo desde la propia clase."),
+  // U3
+  QX("¿Para qué se usa htmlspecialchars($_SERVER[\"PHP_SELF\"]) en el atributo action de un formulario?", [
+    "Para cifrar la contraseña antes de enviarla.",
+    "Para redirigir al usuario a la página de login.",
+    "Para enviar el formulario al mismo documento evitando la inyección de código en la URL.",
+    "Para subir ficheros al servidor.",
+  ], 2, "Permite que el mismo documento muestre el formulario y procese los datos. htmlspecialchars() convierte los caracteres especiales para evitar que se inyecte código en la URL."),
+  QX("¿Qué funciones se usan para iniciar y para eliminar una sesión en PHP?", [
+    "start_session() y end_session()",
+    "session_start() y session_destroy()",
+    "session_open() y session_close()",
+    "setsession() y unsetsession()",
+  ], 1, "La sesión se crea con session_start() y se elimina con session_destroy(). Entre medias se usan variables con $_SESSION."),
+  QX("¿Qué hace falta en un formulario HTML para poder subir archivos al servidor?", [
+    "method=\"GET\" y type=\"upload\"",
+    "method=\"POST\" y enctype=\"multipart/form-data\"",
+    "action=\"upload.php\" únicamente",
+    "Una cookie de sesión",
+  ], 1, "La subida de archivos exige el método POST y el atributo enctype=\"multipart/form-data\" en el formulario."),
+  QX("¿Qué función de SimpleXML se utiliza para cargar un fichero XML?", [
+    "simplexml_load_file()",
+    "xml_open()",
+    "load_xml_file()",
+    "file_get_xml()",
+  ], 0, "simplexml_load_file() carga el fichero y devuelve un objeto de la clase SimpleXMLElement con el que se manipula el XML. Con XPath se pueden buscar elementos concretos."),
+  // U4
+  QX("En la aplicación de pedidos en PHP (U4), ¿en qué fichero se implementan progresivamente las funciones de acceso a la base de datos?", [
+    "sesiones.php",
+    "procesar.php",
+    "bd.php",
+    "login.php",
+  ], 2, "El fichero bd.php contiene las funciones de acceso a datos y se recomienda implementarlas según se necesitan en el resto de ficheros, empezando por la comunicación básica con la base de datos."),
+  QX("En la aplicación de pedidos en PHP, ¿qué almacena $_SESSION['carrito']?", [
+    "Los datos de la tienda que inició sesión.",
+    "El total del pedido en euros.",
+    "Pares clave => valor, con el producto_id como clave y la cantidad pedida como valor.",
+    "El email de la tienda y su contraseña.",
+  ], 2, "La variable $_SESSION['carrito'] guarda los pares producto_id => cantidad. La autenticación se guarda aparte en $_SESSION['tienda_id'] y $_SESSION['email']."),
+  // U5
+  QX("En una petición AJAX asíncrona, ¿qué propiedad del objeto XMLHttpRequest permite atender la respuesta cuando llega?", [
+    "onclick",
+    "onsubmit",
+    "onreadystatechange",
+    "onload.html",
+  ], 2, "En las peticiones asíncronas el script sigue ejecutándose y la respuesta se recoge con la propiedad onreadystatechange, comprobando el estado de la petición (readyState)."),
+  QX("¿Cuál es una ventaja de separar la lógica de negocio de la presentación usando AJAX?", [
+    "Desaparece la necesidad de tener un servidor.",
+    "Facilita el mantenimiento, la reutilización del código y el trabajo en paralelo en cliente y servidor.",
+    "El navegador ya no necesita JavaScript.",
+    "Todas las peticiones pasan a ser síncronas.",
+  ], 1, "Separar ambas partes permite diferenciar clases de código, mantenerlo y reutilizarlo con más facilidad y desarrollar cliente y servidor de forma simultánea."),
+  // U6
+  QX("¿Qué función de JavaScript convierte un documento JSON recibido del servidor en un objeto?", [
+    "json_encode()",
+    "JSON.parse()",
+    "iterator_to_array()",
+    "json_decode()",
+  ], 1, "JSON.parse() es la función de JavaScript que convierte un documento JSON en un objeto. json_encode() y json_decode() son funciones de PHP."),
+  QX("En la aplicación de pedidos con AJAX (U6), ¿qué ficheros JavaScript contiene la parte del cliente?", [
+    "server_login.php y server_logout.php",
+    "funcionesSesion.js y funcionesCarga.js",
+    "bd.js y sesiones.js",
+    "index.js y carrito.js",
+  ], 1, "El cliente se organiza en funcionesSesion.js (login() y logout()) y funcionesCarga.js (cargarCategorias(), cargarProductos(), cargarCarrito()...). Los ficheros server_*.php son la parte del servidor."),
+  // U7
+  QX("En Doctrine, ¿qué método del EntityManager es el que realmente sincroniza los cambios con la base de datos?", [
+    "getRepository()",
+    "persist()",
+    "flush()",
+    "find()",
+  ], 2, "La comunicación con la base de datos se realiza mediante flush(); persist() solo marca el objeto para guardarlo. getRepository() obtiene el repositorio asociado a una clase."),
+  QX("¿Qué anotación de Doctrine indica una relación de muchos a muchos entre entidades?", [
+    "@OneToMany",
+    "@ManyToOne",
+    "@ManyToMany",
+    "@OneToOne",
+  ], 2, "@ManyToMany(targetEntity=\"...\") indica una relación N:M. @OneToOne es 1:1 y @OneToMany / @ManyToOne son 1:N y N:1."),
+  QX("¿Cuál es un inconveniente de usar un ORM?", [
+    "Obliga a usar un único tipo de base de datos.",
+    "Puede suponer un exceso de consumo de recursos y no aporta beneficio con modelos de datos simples.",
+    "Impide trabajar con objetos.",
+    "No permite reutilizar el código.",
+  ], 1, "Como inconvenientes de los ORM se citan el exceso de consumo de recursos, que con un modelo de datos simple no ofrecen beneficio y que hay pocos mecanismos de optimización. Las otras opciones son justo lo contrario de sus ventajas."),
+  // U8
+  QX("¿Qué comando de la consola de Symfony muestra todas las rutas de la aplicación?", [
+    "php bin/console debug:route",
+    "php bin/console debug:autowiring",
+    "php bin/console server:run",
+    "composer show routes",
+  ], 0, "debug:route lista las rutas de la aplicación. debug:autowiring lista los servicios disponibles y server:run arranca el servidor."),
+  QX("En Twig, ¿qué etiqueta se usa para que una plantilla herede de otra?", [
+    "{{ path(\"base\") }}",
+    "{{ include(\"base\") }}",
+    "{% extends \"base.html.twig\" %}",
+    "{# extends base #}",
+  ], 2, "La herencia entre plantillas se aplica con {% extends %}. {{ include() }} inserta una plantilla dentro de otra y {{ path() }} genera la URL de una ruta."),
+  QX("En Symfony, ¿qué función permite comprobar en el controlador si se ha enviado un formulario?", [
+    "isPosted()",
+    "isValid()",
+    "isSubmitted()",
+    "hasData()",
+  ], 2, "El mismo controlador puede generar el formulario y recibirlo con los datos; se distingue con la función isSubmitted()."),
+  // U9
+  QX("En la aplicación de pedidos en Symfony, ¿qué interfaces debe implementar la entidad Tienda para usarse como usuario?", [
+    "SessionInterface y RouterInterface",
+    "UserInterface y PasswordAuthenticatedUserInterface",
+    "EntityInterface y UserProvider",
+    "ControllerInterface y Security",
+  ], 1, "La entidad Tienda debe implementar UserInterface y PasswordAuthenticatedUserInterface para integrarse con el sistema de usuarios de Symfony."),
+  QX("Al usar el sistema de usuarios de Symfony, ¿qué variable da acceso al usuario conectado desde una plantilla Twig?", [
+    "app.user",
+    "$_SESSION['user']",
+    "this.user",
+    "session.tienda",
+  ], 0, "En las plantillas Twig, la información del usuario está disponible mediante app.user. (El resumen de U9 la escribe app_user; la forma correcta en Twig es app.user.)"),
+  // U10
+  QX("¿Qué elementos tiene un mensaje SOAP y cuáles de ellos son obligatorios?", [
+    "Header (obligatorio), Body (opcional) y Fault (opcional).",
+    "Header (opcional), Body (obligatorio) y Fault (opcional).",
+    "Header (opcional), Body (opcional) y Fault (obligatorio).",
+    "Solo Body y Fault, y ambos son obligatorios.",
+  ], 1, "Un mensaje SOAP es un XML con Header (opcional, información sobre la aplicación), Body (obligatorio, datos de la petición o respuesta) y Fault (opcional, notificación de errores)."),
+  QX("En Laminas\\Soap, ¿qué genera la clase AutoDiscover?", [
+    "El cliente SOAP.",
+    "El fichero WSDL a partir de la clase del servicio.",
+    "El registro UDDI.",
+    "La base de datos del servicio.",
+  ], 1, "AutoDiscover genera el fichero WSDL partiendo de la clase asociada al servicio y de los comentarios descriptivos de sus métodos."),
+  QX("¿Qué es UDDI en el contexto de los servicios web?", [
+    "Un descriptor de servicios web.",
+    "Un protocolo de mensajería basado en XML.",
+    "Un registro de servicios web.",
+    "Un formato de canales web.",
+  ], 2, "UDDI es un registro de servicios basado en XML. El descriptor de servicios es WSDL y el sistema de mensajería es SOAP."),
+];
+
+// ---------------------------------------------------------------- Extras 2
+// Segunda tanda: temas de los apuntes que no salían ni en los tests ni en Extras.
+// Las marcadas "(conocimiento general)" no figuran en los resúmenes.
+const extras2 = [
+  // U1
+  QX("Según el libro de la unidad 1, ¿cuál es el lenguaje más utilizado en el lado del servidor?", [
+    "JSP",
+    "ASP.NET",
+    "PHP",
+    "Ruby",
+  ], 2, "PHP es el lenguaje más utilizado en el lado del servidor y se suele ejecutar como un módulo del servidor web. JSP es la versión Java, ASP.NET la alternativa de Microsoft y Ruby un lenguaje orientado a objetos."),
+  QX("En un login con arquitectura de tres capas, ¿qué capa consulta la base de datos para comprobar si las credenciales son correctas?", [
+    "La capa de presentación.",
+    "La capa de negocio.",
+    "La capa de datos, directamente desde el navegador.",
+    "Ninguna, lo hace el navegador.",
+  ], 1, "El navegador envía el formulario (presentación); el servidor, que es la capa de negocio, consulta la base de datos (capa de datos) y, según la respuesta, permite o deniega el acceso. La presentación nunca se comunica directamente con los datos."),
+  QX("¿Cuál de estos entornos de desarrollo es de pago, con una versión de prueba de un mes?", [
+    "Notepad++",
+    "Eclipse PDT",
+    "Aptana",
+    "PHPStorm",
+  ], 3, "PHPStorm es un entorno muy completo pero de pago. Notepad++ es un editor ligero, Eclipse PDT es la versión de Eclipse para PHP y Aptana se basa en Eclipse y permite integrar el desarrollo cliente."),
+  QX("Tras instalar XAMPP, ¿qué dirección permite comprobar que la base de datos funciona?", [
+    "http://localhost/phpmyadmin/",
+    "http://localhost/mysql.php",
+    "http://localhost/tomcat/",
+    "http://localhost/xampp.sql",
+  ], 0, "phpMyAdmin es una aplicación web para manejar la base de datos incluida en XAMPP; si se muestra en http://localhost/phpmyadmin/ la instalación es correcta. Con «localhost» se comprueba el servidor web."),
+  // U2
+  QX("¿Quién desarrolló PHP en 1994?", [
+    "Rasmus Lerdorf",
+    "James Gosling",
+    "Guido van Rossum",
+    "Yukihiro Matsumoto",
+  ], 0, "PHP (Hypertext Preprocessor) fue desarrollado en 1994 por Rasmus Lerdorf. (Los otros nombres son, por conocimiento general, los creadores de Java, Python y Ruby.)"),
+  QX("¿Qué significa que PHP sea un lenguaje débilmente tipado?", [
+    "Que no permite declarar variables.",
+    "Que al declarar una variable no es necesario indicar de qué tipo de dato se trata.",
+    "Que solo admite números enteros.",
+    "Que no se puede convertir de un tipo a otro.",
+  ], 1, "En PHP no hay que declarar el tipo de las variables: se asigna según el valor que contengan."),
+  QX("¿Qué directiva de php.ini indica si los mensajes de error se deben almacenar en un fichero?", [
+    "error_reporting",
+    "display_errors",
+    "log_errors",
+    "set_error_handler",
+  ], 2, "log_errors indica si los errores se almacenan en un fichero (cuya ruta se fija con error_log). error_reporting indica qué errores se reportan y display_errors si aparecen en la salida del script."),
+  QX("En un bloque try / catch / finally de PHP, ¿cuándo se ejecuta el bloque finally?", [
+    "Solo si se produce una excepción.",
+    "Solo si no se produce ninguna excepción.",
+    "Siempre, haya o no excepción.",
+    "Nunca, está reservado.",
+  ], 2, "El bloque finally contiene las instrucciones que se ejecutarán siempre, se produzca o no una excepción."),
+  QX("¿Cómo se consigue que una variable sea visible en toda la aplicación, independientemente del ámbito?", [
+    "Declarándola con $GLOBALS.",
+    "Declarándola dentro de una función.",
+    "Usando define().",
+    "Con el modificador private.",
+  ], 0, "El ámbito de una variable depende de dónde se declara; para que sea visible en toda la aplicación se usa $GLOBALS."),
+  // U3
+  QX("¿Cómo se cierra una conexión a la base de datos con PDO?", [
+    "Con la función close().",
+    "Asignando el valor null al objeto PDO, o al terminar el script.",
+    "Con session_destroy().",
+    "No se puede cerrar nunca.",
+  ], 1, "La conexión se cierra cuando termina el script o asignando null al objeto: $bd = null;."),
+  QX("¿Cuál es el comando para instalar PHPUnit con Composer como dependencia de desarrollo?", [
+    "composer install phpunit",
+    "composer require --dev phpunit/phpunit",
+    "composer create-project phpunit",
+    "php bin/console phpunit",
+  ], 1, "PHPUnit se instala con composer require --dev phpunit/phpunit."),
+  QX("En PHPUnit, ¿de qué clase debe heredar una clase de pruebas?", [
+    "Assert",
+    "TestCase",
+    "PHPUnit",
+    "Controller",
+  ], 1, "Se genera una clase de pruebas heredando de TestCase. Sus métodos de prueba empiezan por test o llevan la etiqueta @test, y siempre evalúan una condición (assert)."),
+  QX("¿Qué hace la función file_put_contents(fichero, datos)?", [
+    "Lee todo el contenido de un fichero.",
+    "Escribe datos en un fichero.",
+    "Cierra el fichero.",
+    "Valida un fichero XML.",
+  ], 1, "file_put_contents() escribe datos en un fichero. Su pareja, file_get_contents(), lee el contenido de un fichero."),
+  QX("En las sesiones de PHP, ¿qué contiene la cookie que se envía al cliente?", [
+    "Todos los datos de la sesión.",
+    "La contraseña del usuario.",
+    "El identificador de la sesión.",
+    "El carrito de la compra.",
+  ], 2, "Como HTTP no tiene estado, las sesiones se apoyan en una cookie que contiene el id de sesión del usuario mientras la sesión siga abierta. Los datos se guardan en el servidor."),
+  // U4
+  QX("¿Cuántas tablas se crean en la base de datos de la aplicación de pedidos de U4?", [
+    "Cuatro.",
+    "Cinco.",
+    "Seis.",
+    "Tres.",
+  ], 1, "Hay cuatro entidades (tiendas, categorías, productos y pedidos), con una tabla cada una, más una quinta tabla de unión (pedidos_productos) para la relación muchos a muchos entre pedidos y productos."),
+  QX("¿Qué aspecto de seguridad se omitió a propósito en la aplicación de pedidos de U4 para simplificarla?", [
+    "El uso de sesiones.",
+    "El encriptado de contraseñas.",
+    "La autenticación con formulario.",
+    "El uso de transacciones.",
+  ], 1, "Para simplificar se obviaron el encriptado de contraseñas y el envío de emails de confirmación. Sí se usan sesiones, login con formulario y transacciones."),
+  // U5
+  QX("¿Qué método del objeto XMLHttpRequest envía la petición al servidor?", [
+    "open()",
+    "send()",
+    "setRequestHeader()",
+    "onreadystatechange()",
+  ], 1, "El orden es: open() abre la petición, setRequestHeader() (opcional) fija cabeceras y send() la envía."),
+  QX("En una petición AJAX, ¿qué valor de readyState indica que la operación se ha completado y se ha recibido la respuesta?", [
+    "0",
+    "1",
+    "3",
+    "4",
+  ], 3, "readyState = 4 (DONE) significa que la operación se ha completado. Los valores intermedios indican que se creó el cliente, se llamó a open(), se recibieron las cabeceras o se están descargando los datos."),
+  QX("¿Qué código de respuesta del servidor indica que la petición se ha resuelto correctamente?", [
+    "200",
+    "400",
+    "404",
+    "500",
+  ], 0, "El código 200 (OK) indica una respuesta correcta. 404 es Not found, 400 Bad request y 500 Internal Server Error."),
+  // U6
+  QX("En la aplicación de pedidos con AJAX, ¿qué tareas sigue haciendo el servidor, porque el cliente no puede hacerlas?", [
+    "Mostrar las tablas y formularios en pantalla.",
+    "Acceder a la base de datos y controlar la sesión de los usuarios.",
+    "Ocultar el formulario de login.",
+    "Responder a los eventos onclick.",
+  ], 1, "La parte del servidor se encarga de lo que el cliente no puede hacer: el acceso y la consulta a la base de datos y el control de la sesión. El cliente modifica la interfaz y muestra los datos."),
+  // U7
+  QX("¿Cuál es el comando de Composer para instalar Doctrine ORM?", [
+    "composer require doctrine/orm",
+    "composer create-project doctrine",
+    "composer install symfony/doctrine",
+    "php vendor/bin/doctrine install",
+  ], 0, "Doctrine se instala con composer require doctrine/orm, o generando un composer.json y ejecutando composer install."),
+  QX("En Doctrine, ¿qué fichero contiene la configuración de la conexión con la base de datos?", [
+    "cli-config.php",
+    "bootstrap.php",
+    "composer.json",
+    "security.yaml",
+  ], 1, "bootstrap.php configura la conexión. cli-config.php da acceso a la consola de utilidades de Doctrine."),
+  QX("¿Qué características debe cumplir una entidad de Doctrine respecto a sus atributos?", [
+    "Deben ser públicos y sin métodos.",
+    "Deben ser privados y tener sus métodos get y set.",
+    "Deben ser estáticos.",
+    "Deben estar definidos solo en XML.",
+  ], 1, "Los atributos de una entidad deben ser privados y para cada uno debe haber sus métodos get y set. El mapeo se indica con anotaciones o con un documento XML o YAML."),
+  // U8
+  QX("¿Qué comando de Composer crea un proyecto Symfony para una aplicación web tradicional?", [
+    "composer create-project symfony/website-skeleton NOMBRE_PROYECTO",
+    "composer create-project symfony/skeleton NOMBRE_PROYECTO",
+    "composer require symfony",
+    "symfony new --micro",
+  ], 0, "Para una web tradicional se usa symfony/website-skeleton. symfony/skeleton es para proyectos de microservicios."),
+  QX("En un proyecto Symfony, ¿en qué carpeta se depositan las plantillas Twig?", [
+    "src",
+    "public",
+    "templates",
+    "var",
+  ], 2, "Las plantillas .html.twig van en templates. src contiene los ficheros PHP, public los ficheros accesibles, y var los ficheros generados (caché, logs)."),
+  QX("En el fichero security.yaml de Symfony, ¿qué sección establece cómo se realiza la autenticación?", [
+    "providers",
+    "access_control",
+    "firewalls",
+    "routes",
+  ], 2, "firewalls establece cómo se autentica el usuario (formulario de login, de dónde se obtienen los usuarios, apertura y cierre de sesión). providers indica de dónde salen usuarios y roles, y access_control la política de acceso a las rutas."),
+  // U9
+  QX("En la aplicación de pedidos en Symfony, ¿qué plantilla contiene la estructura general de la aplicación One Page?", [
+    "login.html.twig",
+    "carrito.html.twig",
+    "base.html.twig",
+    "pedido.html.twig",
+  ], 2, "base.html.twig es la plantilla con la estructura de la aplicación; el resto (cabecera, categorías, productos, carrito, pedido) heredan o se incluyen en ella. login.html.twig contiene el formulario de login."),
+  QX("¿Qué controlador de la aplicación de pedidos en Symfony queda sin la anotación @Security y por qué?", [
+    "CarritoController, porque no tiene rutas.",
+    "SeguridadController, porque contiene el login y el logout y deben ser accesibles para cualquier usuario.",
+    "PedidosController, porque es el más importante.",
+    "Ninguno, todos la llevan.",
+  ], 1, "Todos los controladores llevan @Security(\"is_granted('ROLE_USER')\") excepto SeguridadController, porque es la parte principal para hacer login y debe tener acceso cualquier usuario."),
+  // U10
+  QX("Para habilitar SOAP en PHP, ¿qué hay que activar en el fichero php.ini?", [
+    "La directiva extension=soap.",
+    "La directiva soap.enable=1 en .env.",
+    "La directiva display_errors.",
+    "Nada, viene siempre activada.",
+  ], 0, "Se habilita la directiva extension=soap en php.ini, se reinicia el servidor y se comprueba con phpinfo()."),
+  QX("¿Qué paquete de Composer se instala para trabajar con servicios SOAP en PHP?", [
+    "laminas/laminas-soap",
+    "symfony/soap",
+    "doctrine/soap",
+    "phpunit/soap",
+  ], 0, "Las librerías de Laminas se instalan con composer require laminas/laminas-soap."),
+  QX("En los sistemas SOA, ¿qué formato de información usan los servicios REST frente a los servicios web con SOAP?", [
+    "REST usa JSON y SOAP usa XML.",
+    "REST usa XML y SOAP usa JSON.",
+    "Ambos usan HTML.",
+    "REST usa WSDL y SOAP usa RSS.",
+  ], 0, "Los web services (SOAP y WSDL) mandan la información en XML, mientras que REST usa métodos HTTP y la información viaja en JSON."),
+  QX("Según su clasificación, ¿qué tipo de mashup combina datos propios de una organización con servicios externos?", [
+    "Consumidor.",
+    "Empresa.",
+    "Datos.",
+    "Híbrido puro.",
+  ], 1, "En la clasificación de los mashups, el de consumidor usa datos de fuentes públicas, el de empresa combina datos propios con servicios externos y el de datos agrupa diferentes orígenes para constituir un servicio nuevo."),
+];
+
+// ---------------------------------------------------------------- Extras 3
+// Tercera tanda: detalles de los PDF largos de U2 y U3 (más algunos de U5, U8 y U10)
+// que no salían en los tests ni en Extras / Extras 2.
+const extras3 = [
+  // U2
+  QX("En PHP, si se usa en una operación aritmética una variable que no ha sido inicializada, ¿qué ocurre?", [
+    "Toma el valor 0 por defecto y se genera un error E_NOTICE que no detiene el script.",
+    "Se detiene el script con un error fatal.",
+    "Toma el valor NULL y el resultado de la operación es NULL.",
+    "Toma el valor 1 y no se genera ningún error.",
+  ], 0, "Una variable no inicializada genera un error E_NOTICE que no detiene la ejecución; dentro de una expresión se toma un valor por defecto para su tipo (0 en una suma o multiplicación)."),
+  QX("¿Qué diferencia hay entre usar comillas simples y comillas dobles en una cadena PHP?", [
+    "No hay ninguna diferencia.",
+    "Con comillas dobles las variables de la cadena se sustituyen por su valor.",
+    "Con comillas simples las variables de la cadena se sustituyen por su valor.",
+    "Las comillas dobles solo se pueden usar con números.",
+  ], 1, "Con entrecomillado doble las variables que aparecen dentro de la cadena se sustituyen por su valor (\"Hola $nombre\" muestra «Hola Pedro»); con comillas simples se muestra literalmente «Hola $nombre»."),
+  QX("¿Qué variable superglobal contiene la información de $_GET, $_POST y $_COOKIE juntas?", [
+    "$_SERVER",
+    "$_ENV",
+    "$_REQUEST",
+    "$_FILES",
+  ], 2, "$_REQUEST reúne la información de $_GET, $_POST y $_COOKIE. $_SERVER guarda información del servidor, $_ENV las variables de entorno y $_FILES los ficheros subidos."),
+  QX("¿Qué variable superglobal guarda los ficheros subidos al servidor mediante un formulario?", [
+    "$_FILES",
+    "$_POST",
+    "$_SESSION",
+    "$_COOKIE",
+  ], 0, "$_FILES contiene los ficheros subidos al servidor. $_POST contiene los parámetros enviados por formulario, $_SESSION la información de sesión y $_COOKIE las cookies enviadas por el cliente."),
+  QX("¿Qué devuelve en PHP la comparación 1 === \"1\"?", [
+    "TRUE, porque los dos valores son iguales.",
+    "FALSE, porque no tienen el mismo tipo de dato.",
+    "Un error E_FATAL.",
+    "NULL.",
+  ], 1, "El operador Idéntico (===) solo da TRUE si las dos expresiones tienen el mismo valor y el mismo tipo. Con el operador Igual (==) sí sería TRUE, porque convierte los tipos antes de comparar."),
+  QX("Dentro de dos bucles for anidados, ¿qué hace la sentencia break 2?", [
+    "Salta dos iteraciones del bucle interior.",
+    "Abandona los dos bucles.",
+    "Repite el bucle dos veces.",
+    "Abandona únicamente el bucle interior.",
+  ], 1, "A break se le puede indicar el número de niveles de anidación que debe abandonar: break 2 sale de los dos bucles, mientras que un break normal solo abandona el bucle interior."),
+  QX("¿Cuántas veces, como mínimo, se ejecutan las instrucciones de un bucle do-while?", [
+    "Ninguna, si la condición es falsa.",
+    "Una, porque la condición se comprueba después de ejecutarlas.",
+    "Dos.",
+    "Depende de la variable inicializada antes del bucle.",
+  ], 1, "En el do-while la condición se comprueba después de ejecutar las instrucciones, por lo que estas se ejecutan al menos una vez."),
+  QX("¿Qué hace la sentencia continue dentro de un bucle?", [
+    "Abandona el bucle inmediatamente.",
+    "Fuerza una nueva repetición del bucle sin ejecutar las instrucciones restantes de la iteración actual.",
+    "Detiene todo el script.",
+    "Reinicia el bucle desde la inicialización.",
+  ], 1, "continue fuerza una nueva repetición: las instrucciones que van después no se ejecutan y, si se sigue cumpliendo la condición, se ejecuta la siguiente iteración. break es el que abandona el bucle."),
+  QX("¿En qué se diferencian require_once e include_once de require e include?", [
+    "Solo incluyen el fichero si no ha sido incluido anteriormente.",
+    "Solo funcionan con ficheros HTML.",
+    "Incluyen el fichero dos veces.",
+    "Ejecutan el fichero en segundo plano.",
+  ], 0, "require_once e include_once son iguales a require e include, pero solo ejecutan el fichero especificado en caso de que no haya sido incluido o requerido anteriormente."),
+  QX("¿Qué hace el operador ?? en PHP (a ?? b ?? c)?", [
+    "Compara a, b y c.",
+    "Devuelve, empezando por la izquierda, la primera expresión no nula.",
+    "Devuelve siempre la última expresión.",
+    "Concatena a, b y c.",
+  ], 1, "El operador ?? devuelve, empezando por la izquierda, la primera expresión que no sea nula."),
+  QX("¿Qué operador se utiliza en PHP para concatenar cadenas?", [
+    "+",
+    "&",
+    ".",
+    "||",
+  ], 2, "En PHP el punto concatena cadenas: $str1 . $str2. El operador + es aritmético."),
+  QX("¿Qué ocurre cuando PHP recibe un float en un lugar donde esperaba un integer?", [
+    "Genera un error fatal.",
+    "Lo redondea siempre al alza.",
+    "Lo trunca, porque la conversión entre integer y float es automática.",
+    "Lo convierte en string.",
+  ], 2, "La conversión entre integer y float se realiza de forma automática: si el sistema recibe un float cuando esperaba un integer, lo trunca."),
+  QX("En una conversión implícita a booleano, ¿cuál de estos valores se toma como FALSE?", [
+    "Un array con un elemento.",
+    "Un float distinto de 0.",
+    "La cadena vacía.",
+    "El número entero 5.",
+  ], 2, "Una cadena vacía se toma como FALSE; también el 0, el 0.0, el valor null y un array sin elementos. Cualquier otro valor se toma como TRUE."),
+  QX("Cuando un fichero PHP contiene solo código PHP, ¿qué se recomienda hacer con la etiqueta de cierre ?> del último bloque?", [
+    "Cerrarla siempre.",
+    "No cerrarla, para evitar problemas cuando la respuesta del servidor involucra a varios ficheros.",
+    "Cerrarla dos veces.",
+    "Sustituirla por </php>.",
+  ], 1, "Si un fichero solo contiene PHP es recomendable no cerrar la etiqueta del último bloque, ya que si la respuesta involucra varios ficheros puede dar problemas."),
+  // U3
+  QX("¿Cuándo debe usarse la función header() para realizar una redirección?", [
+    "Después de haber hecho un echo.",
+    "Antes de que se haya escrito cualquier salida.",
+    "Solo al final del script.",
+    "Únicamente dentro de una clase.",
+  ], 1, "header() envía cabeceras HTTP, por lo que debe usarse antes de haber realizado cualquier salida (un echo o texto HTML); si no, se produce un error."),
+  QX("¿Qué función se usa para mover un fichero subido desde su ubicación temporal a la carpeta que se desee?", [
+    "copy_file()",
+    "move_uploaded_file($fichero, $destino)",
+    "save_upload()",
+    "rename_temp()",
+  ], 1, "El fichero subido queda en un nombre temporal (tmp_name) y puede moverse a otra carpeta con move_uploaded_file($fichero, $destino)."),
+  QX("Tras crear una cookie con setcookie(), ¿cuándo estará accesible en $_COOKIE?", [
+    "Inmediatamente, en la misma petición.",
+    "En la siguiente petición del cliente.",
+    "Solo al cerrar el navegador.",
+    "Nunca, solo se lee desde JavaScript.",
+  ], 1, "Al crear la cookie no será accesible mediante $_COOKIE hasta la siguiente petición del cliente, porque viaja en las cabeceras de la respuesta."),
+  QX("¿Qué excepción genera el constructor de PDO si no puede establecer la conexión con la base de datos?", [
+    "SQLException",
+    "PDOException",
+    "ConnectionError",
+    "DatabaseException",
+  ], 1, "Si no se puede establecer la conexión, el constructor de PDO genera una excepción PDOException."),
+  QX("¿Qué opción se pasa al constructor de PDO para establecer una conexión persistente?", [
+    "PDO::ATTR_PERSISTENT => true",
+    "PDO::CONNECT_KEEP => 1",
+    "PDO::ATTR_LONG => true",
+    "PDO::PERSIST()",
+  ], 0, "Se utiliza PDO::ATTR_PERSISTENT en el array de opciones del constructor: new PDO($conexion, $usuario, $clave, array(PDO::ATTR_PERSISTENT => true))."),
+  QX("¿Qué devuelve el método query() de PDO cuando la consulta se ejecuta correctamente?", [
+    "Un array con todas las filas.",
+    "Un objeto PDOStatement.",
+    "Un booleano siempre.",
+    "Un objeto PDO nuevo.",
+  ], 1, "Con las sentencias que devuelven resultados, query() devuelve un objeto PDOStatement que se puede recorrer."),
+  QX("Para conectar con MongoDB desde PHP, ¿qué clase se utiliza?", [
+    "MongoDB\\Client",
+    "PDO",
+    "MongoConnection",
+    "mysqli",
+  ], 0, "Tras instalar la librería con composer require mongodb/mongodb, la conexión se establece con la clase MongoDB\\Client, seleccionando después la base de datos."),
+  QX("¿Qué es MongoDB Compass?", [
+    "El driver de PHP para MongoDB.",
+    "La versión libre del servidor de MongoDB.",
+    "Una aplicación con interfaz gráfica para trabajar con MongoDB.",
+    "Un lenguaje de consultas de MongoDB.",
+  ], 2, "MongoDB Compass es una aplicación que aporta una interfaz gráfica. El servidor libre es MongoDB Community Server y el driver es un componente aparte."),
+  QX("Al leer un fichero línea a línea en PHP, ¿qué función indica si se ha llegado al final del fichero?", [
+    "feof()",
+    "fclose()",
+    "fwrite()",
+    "unlink()",
+  ], 0, "feof() indica si se ha llegado al final del fichero y se usa como condición del bucle de lectura. fclose() cierra el fichero y fwrite() escribe una cadena."),
+  QX("¿Qué función de PHP borra un fichero?", [
+    "delete()",
+    "unlink()",
+    "fclose()",
+    "remove_file()",
+  ], 1, "unlink($ruta) elimina un fichero del sistema de archivos."),
+  QX("En PHPUnit, ¿qué verifica assertGreaterThan($limite, $valor)?", [
+    "Que $limite sea mayor que $valor.",
+    "Que $valor sea mayor que $limite.",
+    "Que ambos sean iguales.",
+    "Que $valor sea NULL.",
+  ], 1, "assertGreaterThan($limite, $valor) verifica que $valor sea mayor que $limite; assertLessThan verifica que sea menor."),
+  // U5, U8 y U10
+  QX("En Symfony, ¿qué objeto permite obtener toda la información de la petición (método, IP del cliente, URL…)?", [
+    "Response",
+    "Request",
+    "SessionInterface",
+    "ManagerRegistry",
+  ], 1, "Request, del paquete Symfony\\Component\\HttpFoundation\\Request, contiene la información de la petición. Response se usa para dar la respuesta."),
+  QX("En las rutas de Symfony, ¿cómo se pasan los parámetros en la URL?", [
+    "Después de un signo de interrogación, como en $_GET.",
+    "Separados por / en la ruta, añadiéndolos a la etiqueta Route y a la función del controlador.",
+    "En el cuerpo de la petición, siempre por POST.",
+    "Dentro del fichero .env.",
+  ], 1, "En Symfony los parámetros se envían en la URL separados por / (PATH/valor1/valor2). Hay que modificar la etiqueta Route y la función del controlador para recibirlos."),
+  QX("¿Qué comando arranca el servidor propio que incluye Symfony?", [
+    "symfony server:start",
+    "composer run server",
+    "php -S symfony",
+    "apache start",
+  ], 0, "Symfony trae un servidor propio dentro del proyecto, que se arranca con symfony server:start (o php bin/console server:run en versiones antiguas)."),
+  QX("En Symfony, ¿qué objeto permite añadir y obtener variables de la sesión con set() y get()?", [
+    "Request",
+    "SessionInterface",
+    "Response",
+    "Twig",
+  ], 1, "SessionInterface (Symfony\\Component\\HttpFoundation\\Session\\SessionInterface) maneja la sesión: ->set(\"variable\", \"valor\") y ->get(\"variable\")."),
+  QX("En un documento WSDL, ¿qué sección define las operaciones permitidas y los mensajes del servicio?", [
+    "types",
+    "portType",
+    "binding",
+    "service",
+  ], 1, "portType define las operaciones permitidas y los mensajes del servicio. types define los tipos de datos, binding los protocolos de comunicación y service el servicio con sus puertos y direcciones."),
+  QX("¿Para qué sirve SoapUI?", [
+    "Para generar el código PHP de un servicio.",
+    "Para probar servicios web mediante una herramienta gráfica.",
+    "Para instalar la librería Laminas.",
+    "Para registrar servicios en UDDI.",
+  ], 1, "SoapUI es una herramienta gráfica para probar servicios web: se crea un proyecto y se añade la dirección del servicio con su WSDL (por ejemplo, http://localhost/services/calculadora.php?wsdl)."),
+  QX("¿Qué es una aplicación One Page?", [
+    "Una web con una sola imagen.",
+    "Una aplicación completa en una misma página que hace sus peticiones al servidor dinámicamente con AJAX.",
+    "Una aplicación que no usa JavaScript.",
+    "Una web sin base de datos.",
+  ], 1, "En una aplicación One Page toda la aplicación está en una misma página; el cliente decide qué partes actualizar mediante eventos y el servidor solo devuelve datos."),
+];
+
 export const entornoServidorExams = {
   semestral: { name: "Prueba Semestral", questions: semestral },
   unidad1: { name: "Unidad 1: Introducción al desarrollo de aplicaciones web", questions: u1 },
@@ -821,4 +1416,7 @@ export const entornoServidorExams = {
   unidad8: { name: "Unidad 8: Desarrollo de aplicaciones en Symfony", questions: u8 },
   unidad9: { name: "Unidad 9: Aplicación de pedidos en Symfony", questions: u9 },
   unidad10: { name: "Unidad 10: Servicios web y aplicaciones híbridas", questions: u10 },
+  extras: { name: "Extras", questions: extras },
+  extras2: { name: "Extras 2", questions: extras2 },
+  extras3: { name: "Extras 3", questions: extras3 },
 };
