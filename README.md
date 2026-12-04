@@ -1,154 +1,84 @@
-# 📚 Test de examenes de DAW 
+# Tests DAW
 
-Aplicación interactiva de test con React + Tailwind CSS para estudiar las autoevaluaciones de las asignaturas Inglés | Programación | Ampliación de planificación de empresas.
+Aplicación de tests de autoevaluación para estudiar las asignaturas de DAW. Hecha con React, Vite y Tailwind CSS; se puede instalar como app (PWA) en iPhone, iPad y escritorio y funciona sin conexión.
 
-## 🚀 Características
+## Asignaturas
 
-✨ **Exámenes completos** (Semestral + Unidades)
-🎯 **Sistema de comprobación** con explicaciones detalladas
-📊 **Resultados visuales** con estadísticas y porcentaje
-🎨 **Diseño moderno** con Tailwind CSS
-📱 **Responsive** - Funciona en móvil, tablet y desktop
-🔄 **Navegación completa** - Anterior/Siguiente con estado persistente
+- **Bloque 3:** Desarrollo web en entorno servidor, Diseño de interfaces web, Despliegue de aplicaciones web y Desarrollo web en entorno cliente.
+- **Bloque 2:** Inglés, Ampliación y planificación de empresas y Programación.
 
-## 📦 Instalación
+Cada asignatura tiene sus unidades, una Prueba Semestral y, en algunas, tests Extras.
 
-### Requisitos previos
-- Node.js 16+ instalado
-- npm o yarn
+## Cómo se ve: mapa de metro de estudio
 
-### Pasos de instalación
+Cada asignatura es una línea con su color y cada test una estación con su propia ilustración. Superas la estación con un 50 % o más; la Prueba Semestral es el fin de línea. Hay modo claro y oscuro (botón arriba a la derecha).
 
-1. **Instalar dependencias**
+## Funciones
+
+- Test por unidad, con comprobación de cada respuesta y explicación.
+- Test aleatorio de 20 preguntas de toda la asignatura.
+- Repaso de las preguntas falladas y opción de mezclar el orden.
+- Nota con penalización (−0,33 por fallo), como en los exámenes reales.
+- Progreso guardado en el dispositivo: mejor nota, intentos y falladas.
+- Etiqueta "Respuesta sin verificar" en las preguntas pendientes de confirmar.
+- Instalable (PWA), con uso sin conexión y aviso cuando hay versión nueva.
+
+## Instalación y desarrollo
+
 ```bash
 npm install
+npm run dev      # servidor de desarrollo en http://localhost:5173
+npm run build    # compilación para producción
+npm run preview  # vista previa de la compilación
 ```
 
-2. **Iniciar servidor de desarrollo**
-```bash
-npm run dev
+## Estructura
+
+```
+public/
+  fonts/                 Tipografías autoalojadas (Overpass y Source Sans 3)
+  img/                   Imágenes que usan algunas preguntas
+  manifest.webmanifest   Datos de la app instalable
+  sw.js                  Service worker (uso sin conexión)
+  icon-*.png             Iconos de la app
+src/
+  ExamTestApp.jsx        Pantallas y lógica de la app
+  ThemeToggle.jsx        Botón de modo claro/oscuro
+  index.css              Estilos y modo oscuro
+  main.jsx               Entrada de React y aviso de versión nueva
+  ui/
+    art.jsx              Ilustraciones por tema (pictogramas vectoriales)
+    lines.js             Color de cada asignatura (línea)
+  data/                  Preguntas, un archivo por asignatura
+PRODUCT.md, DESIGN.md    Contexto de producto y registro del diseño
 ```
 
-3. **Abrir en el navegador**
-```
-http://localhost:5173
-```
+## Añadir preguntas
 
-## 🛠️ Scripts disponibles
+Las preguntas están en `src/data/<asignatura>.js`. Cada test tiene este formato:
 
-- `npm run dev` - Inicia el servidor de desarrollo
-- `npm run build` - Compila para producción
-- `npm run preview` - Vista previa de la compilación
-
-## 📁 Estructura del proyecto
-
-exam-test-app/
-├── node_modules/
-├── public/
-├── src/
-│   ├── assets/
-│   ├── ExamTestApp.jsx          ← Tu componente principal
-│   ├── index.css                ← Con directivas @tailwind
-│   └── main.jsx                 ← Entrada de React
-├── index.html
-├── package.json
-├── package-lock.json
-├── postcss.config.js            ← IMPORTANTE
-├── tailwind.config.js           ← IMPORTANTE
-├── vite.config.js
-└── .gitignore
-
-## 🎨 Tecnologías utilizadas
-
-- **React 18** - Biblioteca UI
-- **Vite** - Build tool ultrarrápido
-- **Tailwind CSS 3** - Framework CSS de utilidades
-- **Lucide React** - Iconos modernos
-- **PostCSS** - Procesamiento de CSS
-
-## 📖 Cómo usar la aplicación
-
-1. **Selecciona un examen** en la pantalla principal
-2. **Lee cada pregunta** y selecciona una respuesta (A, B, C, D)
-3. **Haz clic en "Comprobar"** para ver si acertaste
-4. **Lee la explicación** para entender la respuesta correcta
-5. **Navega** con los botones Anterior/Siguiente
-6. **Finaliza** y ve tus resultados con estadísticas
-
-## 🎯 Características de los exámenes
-
-### Exámenes disponibles:
-- **Prueba Semestral** - 5 preguntas
-- **Unidad 1: Características del Software** - 5 preguntas
-- **Unidad 2: Entornos de Desarrollo (IDE)** - 3 preguntas
-- **Unidad 3: Pruebas y Calidad** - 2 preguntas
-
-### Sistema de evaluación:
-- ✅ **Aprobado**: 50% o más de respuestas correctas
-- ❌ **No aprobado**: Menos del 50%
-- 📊 **Estadísticas detalladas**: Correctas, incorrectas y total
-
-## 🔧 Personalización
-
-### Agregar más preguntas
-
-Edita el objeto `exams` en `ExamTestApp.jsx`:
-
-```javascript
-const exams = {
-  nuevaUnidad: {
-    name: "Unidad 4: Nuevo Tema",
-    questions: [
-      {
-        q: "¿Pregunta nueva?",
-        options: ["Opción A", "Opción B", "Opción C", "Opción D"],
-        correct: 0,
-        explanation: "Explicación detallada..."
-      }
-    ]
-  }
+```js
+unidad4: {
+  name: "Unidad 4: Título de la unidad",
+  questions: [
+    {
+      q: "Enunciado de la pregunta",
+      options: ["A. Primera", "B. Segunda", "C. Tercera", "D. Cuarta"],
+      correct: 1,                       // posición de la correcta (0 = A)
+      explanation: "Por qué es correcta.",
+      // unverified: true,              // si la respuesta aún no está confirmada
+      // image: "/img/mi-imagen.png",   // imagen opcional
+    },
+  ],
 }
 ```
 
-### Cambiar colores
+Para que un test nuevo salga con su ilustración, añade una palabra de su nombre en `src/ui/art.jsx` (lista `byName`). Si no coincide con ninguna, usa el dibujo por defecto de la asignatura.
 
-Modifica `tailwind.config.js` para personalizar la paleta:
+## Publicar
 
-```javascript
-theme: {
-  extend: {
-    colors: {
-      primary: '#4f46e5',
-      // Agrega más colores...
-    }
-  }
-}
-```
+El proyecto se despliega en Vercel desde el repositorio de GitHub: al subir cambios a la rama `main`, Vercel publica la nueva versión. En iPhone o iPad, abre la dirección en Safari y usa **Compartir → Añadir a pantalla de inicio**.
 
-## 📝 Notas de desarrollo
+## Licencia
 
-- Usa solo clases de Tailwind CSS (no CSS personalizado)
-- Los estados se manejan con React Hooks
-- La navegación persiste el estado de las respuestas
-- Compatible con todos los navegadores modernos
-
-## 🤝 Contribuir
-
-¿Tienes ideas para mejorar la app? ¡Genial!
-
-1. Añade más preguntas a los exámenes existentes
-2. Crea nuevas unidades de estudio
-3. Mejora el diseño visual
-4. Optimiza el rendimiento
-
-## 📄 Licencia
-
-Este proyecto es de uso educativo libre.
-
-## ✨ Créditos
-
-Desarrollado usando React y Tailwind CSS
-
----
-
-**¡Buena suerte estudiando! 📚🎓**
+Uso educativo libre.

@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { Check, X, RotateCcw, BookOpen, Award, ChevronLeft, ChevronRight } from "lucide-react";
+import { Check, X, RotateCcw, Shuffle, AlertTriangle, Flag, ChevronLeft, ChevronRight } from "lucide-react";
+import { Pictogram, glyphFor } from "./ui/art";
+import { LINES } from "./ui/lines";
 import { entornoServidorExams } from "./data/entornoServidor";
 import { inglesExams } from "./data/ingles";
 import { ampliacionEmpresasExams } from "./data/ampliacionEmpresas";
@@ -230,429 +232,413 @@ const ExamTestApp = () => {
     { name: "Bloque 2", keys: ["ingles", "asignatura2", "asignatura3"] }
   ];
 
-  // Pantalla de selección de asignatura
-  if (!selectedSubject) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 p-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <BookOpen className="w-20 h-20 mx-auto mb-6 text-indigo-600" />
-            <h1 className="text-5xl font-bold text-gray-800 mb-4">
-              Exámenes
-            </h1>
-            <p className="text-xl text-gray-600">Selecciona una asignatura para comenzar</p>
-          </div>
+  const lineNumber = (key) => {
+    const block = blocks.find((b) => b.keys.includes(key));
+    return block ? block.keys.indexOf(key) + 1 : "";
+  };
 
-          {blocks.map((block) => (
-          <section key={block.name} className="mb-12">
-          <h2 className="text-3xl font-bold text-indigo-700 mb-6 border-b-2 border-indigo-200 pb-2">{block.name}</h2>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {block.keys.filter((key) => subjects[key]).map((key) => { const subject = subjects[key]; return (
-              <button
-                key={key}
-                onClick={() => selectSubject(key)}
-                className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all hover:scale-105 text-left border-2 border-transparent hover:border-indigo-400 group"
-              >
-                <div className="flex items-start justify-between mb-4">
-                  <div className="bg-indigo-100 p-3 rounded-lg group-hover:bg-indigo-200 transition-colors">
-                    <BookOpen className="w-8 h-8 text-indigo-600" />
-                  </div>
-                </div>
-                <h3 className="text-2xl font-bold text-gray-800 mb-2">
-                  {subject.name}
-                </h3>
-                <p className="text-gray-600 mb-4">{subject.description}</p>
-                <div className="flex items-center text-indigo-600 font-semibold group-hover:translate-x-2 transition-transform">
-                  Acceder <ChevronRight className="ml-2 w-5 h-5" />
-                </div>
-              </button>
-            ); })}
-          </div>
+  // Tests de una asignatura en orden de recorrido: unidades, extras y, al final, la semestral
+  const orderedExams = (key) => {
+    const entries = Object.entries(subjects[key].exams);
+    const units = entries.filter(([k]) => k !== "semestral" && !/^extras/.test(k));
+    const extras = entries.filter(([k]) => /^extras/.test(k));
+    const semestral = entries.filter(([k]) => k === "semestral");
+    return [...units, ...extras, ...semestral].map(([k, exam]) => {
+      const kind = k === "semestral" ? "terminus" : /^extras/.test(k) ? "extra" : "unit";
+      const m = exam.name.match(/^Unidad (\d+)/);
+      return { key: k, exam, kind, num: m ? m[1] : null };
+    });
+  };
+
+  const statusOf = (subjectKey, examKey) => {
+    const r = progress.results[subjectKey + "/" + examKey];
+    if (!r) return "none";
+    return r.best >= 50 ? "pass" : "try";
+  };
+
+  const subjectSummary = (key) => {
+    const list = orderedExams(key).filter((e) => e.exam.questions.length > 0);
+    const passed = list.filter((e) => statusOf(key, e.key) === "pass").length;
+    return { total: list.length, passed };
+  };
+
+  const lineVars = (key) => ({
+    "--lc": LINES[key].c,
+    "--lcd": LINES[key].d,
+    "--lon": LINES[key].on
+  });
+
+  const stripPrefix = (name) => name.replace(/^Unidad \d+:\s*/, "");
+
+  // ---------- Portada: la red ----------
+  if (!selectedSubject) {
+    const all = Object.keys(subjects).map(subjectSummary);
+    const totalAll = all.reduce((a, s) => a + s.total, 0);
+    const passedAll = all.reduce((a, s) => a + s.passed, 0);
+
+    return (
+      <main className="app">
+        <header className="topbar">
+          <span className="wordmark">
+            <span className="mark">T</span>Tests DAW
+          </span>
+        </header>
+
+        <section className="intro">
+          <h1>Elige tu línea</h1>
+          <p>
+            Cada asignatura es una línea y cada test, una estación. Supera el 50 % para dejarla
+            recorrida.{" "}
+            <b className="tnum">
+              {passedAll} de {totalAll}
+            </b>{" "}
+            estaciones recorridas.
+          </p>
+        </section>
+
+        {blocks.map((block) => (
+          <section key={block.name} className="network">
+            <div className="network-head">
+              <h2>{block.name}</h2>
+              <div className="bars" aria-hidden="true">
+                {block.keys.map((k) => (
+                  <i key={k} className="ls" style={lineVars(k)} />
+                ))}
+              </div>
+            </div>
+
+            <div className="line-grid">
+              {block.keys
+                .filter((key) => subjects[key])
+                .map((key) => {
+                  const subject = subjects[key];
+                  const list = orderedExams(key);
+                  const { total, passed } = subjectSummary(key);
+                  return (
+                    <button
+                      key={key}
+                      onClick={() => selectSubject(key)}
+                      className="linecard ls"
+                      style={lineVars(key)}
+                    >
+                      <span className="lc-head">
+                        <span className="roundel">{lineNumber(key)}</span>
+                        <h3>{subject.name}</h3>
+                        <Pictogram glyph={glyphFor(key, subject.name)} size={44} />
+                      </span>
+                      <span className="lc-body">
+                        <p>{subject.description}</p>
+                        <span className="route" aria-hidden="true">
+                          {list.map((e) => (
+                            <i key={e.key} className={`dot ${statusOf(key, e.key)}`} />
+                          ))}
+                        </span>
+                        <span className="lc-meta tnum">
+                          {passed} de {total} estaciones <span>recorridas</span>
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
+            </div>
           </section>
-          ))}
-        </div>
-      </div>
+        ))}
+      </main>
     );
   }
 
-  // Pantalla de selección de examen
+  // ---------- Línea: estaciones de la asignatura ----------
   if (!selectedExam) {
+    const subject = subjects[selectedSubject];
+    const list = orderedExams(selectedSubject);
+    const { total, passed } = subjectSummary(selectedSubject);
+    const poolSize = subjectPool().length;
+    const failedCount = failedQuestions().length;
+
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 p-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <div className="flex justify-between items-center mb-6">
-              <button
-                onClick={backToSubjects}
-                className="text-white/90 hover:text-white font-semibold flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded-lg transition-colors"
-              >
-                <ChevronLeft className="w-5 h-5" />
-                Volver
-              </button>
-            </div>
-            <BookOpen className="w-20 h-20 mx-auto mb-6 text-indigo-600" />
-            <h1 className="text-5xl font-bold text-gray-800 mb-4">
-              {subjects[selectedSubject].name}
-            </h1>
-            <p className="text-xl text-gray-600">
-              Elige un test para comenzar
+      <main className="app ls" style={lineVars(selectedSubject)}>
+        <header className="topbar">
+          <button className="btn ghost" onClick={backToSubjects}>
+            <ChevronLeft /> Líneas
+          </button>
+        </header>
+
+        <section className="linehead">
+          <span className="roundel">{lineNumber(selectedSubject)}</span>
+          <div>
+            <h1>{subject.name}</h1>
+            <p className="tnum">
+              {passed} de {total} estaciones recorridas
             </p>
           </div>
+          <span className="hero-art">
+            <Pictogram glyph={glyphFor(selectedSubject, subject.name)} size={84} />
+          </span>
+        </section>
 
-          <div className="bg-white rounded-2xl shadow-lg p-6 mb-8 flex flex-wrap items-center gap-4">
-            <button
-              onClick={startRandom}
-              disabled={subjectPool().length === 0}
-              className="bg-indigo-600 text-white py-3 px-6 rounded-xl hover:bg-indigo-700 transition-colors font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              Test aleatorio ({Math.min(RANDOM_TEST_SIZE, subjectPool().length)} preguntas)
-            </button>
-            <button
-              onClick={startFailed}
-              disabled={failedQuestions().length === 0}
-              className="bg-orange-500 text-white py-3 px-6 rounded-xl hover:bg-orange-600 transition-colors font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              Repasar falladas ({failedQuestions().length})
-            </button>
-            <label className="flex items-center gap-2 text-gray-700 font-medium cursor-pointer">
-              <input
-                type="checkbox"
-                className="w-5 h-5"
-                checked={progress.shuffle}
-                onChange={(e) => setProgress((p) => ({ ...p, shuffle: e.target.checked }))}
-              />
-              Mezclar el orden de las preguntas
-            </label>
-            <button
-              onClick={clearSubjectProgress}
-              className="ml-auto text-sm text-gray-500 underline hover:text-red-600"
-            >
-              Borrar progreso
-            </button>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {Object.entries(subjects[selectedSubject].exams).map(([key, exam]) => (
-              <button
-                key={key}
-                onClick={() => selectExam(key)}
-                disabled={exam.questions.length === 0}
-                className="disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all hover:scale-105 text-left border-2 border-transparent hover:border-indigo-400 group"
-              >
-                <div className="flex items-start justify-between mb-4">
-                  <div className="bg-indigo-100 p-3 rounded-lg group-hover:bg-indigo-200 transition-colors">
-                    <BookOpen className="w-8 h-8 text-indigo-600" />
-                  </div>
-                  <span className="text-sm font-semibold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
-                    {exam.questions.length} preguntas
-                  </span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-3">
-                  {exam.name}
-                </h3>
-                {progress.results[selectedSubject + "/" + key] && (
-                  <p className="text-sm text-gray-500 mb-3">
-                    Mejor nota: <span className="font-semibold text-green-600">{progress.results[selectedSubject + "/" + key].best}%</span>
-                    {" · "}Último: {progress.results[selectedSubject + "/" + key].last}%
-                    {" · "}{progress.results[selectedSubject + "/" + key].attempts} {progress.results[selectedSubject + "/" + key].attempts === 1 ? "intento" : "intentos"}
-                  </p>
-                )}
-                {exam.questions.some((q) => q.unverified) && (
-                  <p className="text-xs font-semibold text-amber-700 mb-3">
-                    ⚠ {exam.questions.filter((q) => q.unverified).length} con respuesta sin verificar
-                  </p>
-                )}
-                <div className="flex items-center text-indigo-600 font-semibold group-hover:translate-x-2 transition-transform">
-                  {exam.questions.length ? "Comenzar test" : "Próximamente"} <ChevronRight className="ml-2 w-5 h-5" />
-                </div>
-              </button>
-            ))}
-          </div>
+        <div className="tools">
+          <button className="btn primary" onClick={startRandom} disabled={poolSize === 0}>
+            <Shuffle /> Test aleatorio · {Math.min(RANDOM_TEST_SIZE, poolSize)}
+          </button>
+          <button className="btn" onClick={startFailed} disabled={failedCount === 0}>
+            <RotateCcw /> Repasar falladas · {failedCount}
+          </button>
+          <label className="switch">
+            <input
+              type="checkbox"
+              checked={progress.shuffle}
+              onChange={(e) => setProgress((p) => ({ ...p, shuffle: e.target.checked }))}
+            />
+            <span className="track" />
+            Mezclar preguntas
+          </label>
+          <button className="linkbtn" onClick={clearSubjectProgress}>
+            Borrar progreso
+          </button>
         </div>
-      </div>
+
+        <ol className="rail">
+          {list.map((e, idx) => {
+            const st = statusOf(selectedSubject, e.key);
+            const r = progress.results[selectedSubject + "/" + e.key];
+            const n = e.exam.questions.length;
+            const unverified = e.exam.questions.filter((q) => q.unverified).length;
+            const title = e.kind === "unit" ? stripPrefix(e.exam.name) : e.exam.name;
+            return (
+              <li
+                key={e.key}
+                className={`stn ${st} ${e.kind === "terminus" ? "terminus" : ""}`}
+                style={{ "--i": Math.min(idx, 14) }}
+              >
+                <span className="stn-dot" aria-hidden="true">
+                  {st === "pass" ? (
+                    <Check />
+                  ) : e.kind === "terminus" ? (
+                    <Flag />
+                  ) : e.kind === "extra" ? (
+                    "+"
+                  ) : (
+                    e.num || idx + 1
+                  )}
+                </span>
+                <button className="stn-card" onClick={() => selectExam(e.key)} disabled={n === 0}>
+                  <span className="art">
+                    <Pictogram glyph={glyphFor(selectedSubject, e.exam.name)} size={46} />
+                  </span>
+                  <span className="txt">
+                    <h3>{title}</h3>
+                    <span className="meta tnum">
+                      {n === 0 ? (
+                        "Próximamente"
+                      ) : (
+                        <>
+                          {n} preguntas
+                          {r ? (
+                            <>
+                              {" · "}Mejor <b>{r.best}%</b>
+                              {" · "}
+                              {r.attempts} {r.attempts === 1 ? "intento" : "intentos"}
+                            </>
+                          ) : (
+                            " · Sin intentos"
+                          )}
+                          {e.kind === "terminus" && " · Fin de línea"}
+                        </>
+                      )}
+                    </span>
+                    {unverified > 0 && (
+                      <span className="warn">
+                        <AlertTriangle /> {unverified} sin verificar
+                      </span>
+                    )}
+                  </span>
+                  <ChevronRight className="chev" aria-hidden="true" />
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </main>
     );
   }
 
-  // Pantalla de examen (preguntas)
+  // ---------- Test en curso ----------
   const exam = activeExam;
   const currentQ = exam.questions[currentQuestion];
   const isAnswered = answers[currentQuestion] !== undefined;
   const isCorrect = isAnswered && answers[currentQuestion] === currentQ.correct;
   const allQuestionsAnswered = Object.keys(answers).length === exam.questions.length;
+  const letterOf = (i) => String.fromCharCode(65 + i);
+  const cleanOption = (text) => text.replace(/^[A-H]\.\s*/, "");
 
   if (showResults) {
-    const percentage = ((score / exam.questions.length) * 100).toFixed(1);
+    const n = exam.questions.length;
+    const percentage = Math.round((score / n) * 100);
     const passed = percentage >= 50;
+    const penalised = Math.max(0, ((score - (n - score) * 0.33) / n) * 10);
+    const hasWrong = exam.questions.some((q, i) => answers[i] !== q.correct);
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 p-6">
-        <div className="max-w-3xl mx-auto">
-          <div className="bg-white rounded-2xl shadow-2xl p-12">
-            <div className="text-center mb-10">
-              <div className={`inline-block p-6 rounded-full mb-6 ${passed ? 'bg-green-100' : 'bg-orange-100'}`}>
-                <Award className={`w-24 h-24 ${passed ? "text-green-500" : "text-orange-500"}`} />
-              </div>
-              <h2 className="text-4xl font-bold text-gray-800 mb-4">
-                {passed ? "¡Excelente trabajo!" : "Sigue practicando"}
-              </h2>
-              <p className={`text-7xl font-bold mb-6 ${passed ? 'text-green-500' : 'text-orange-500'}`}>
-                {percentage}%
-              </p>
-              <p className="text-2xl text-gray-600 mb-2">
-                {score} de {exam.questions.length} respuestas correctas
-              </p>
-              <p className="text-gray-600 mb-2">
-                Nota con penalización (−0,33 por fallo):{" "}
-                <span className="font-bold text-gray-800">
-                  {Math.max(0, ((score - (exam.questions.length - score) * 0.33) / exam.questions.length) * 10).toFixed(2).replace(".", ",")} / 10
+      <main className="app ls" style={lineVars(selectedSubject)}>
+        <header className="topbar">
+          <button className="btn ghost" onClick={() => setSelectedExam(null)}>
+            <ChevronLeft /> Estaciones
+          </button>
+        </header>
+
+        <section className="endline">
+          <p className="sub" style={{ margin: "0 0 12px" }}>
+            <b>{exam.name}</b>
+          </p>
+          <span className={`verdict ${passed ? "pass" : "fail"}`}>
+            {passed ? <Check /> : <RotateCcw />}
+            {passed ? "Estación superada" : "Sigue practicando"}
+          </span>
+          <p className="big tnum">{percentage}%</p>
+          <p className="sub tnum">
+            <b>
+              {score} de {n}
+            </b>{" "}
+            correctas. Nota con penalización (−0,33 por fallo):{" "}
+            <b>{penalised.toFixed(2).replace(".", ",")} / 10</b>
+          </p>
+          {!passed && <p className="sub">Necesitas al menos un 50 % para dejar la estación recorrida.</p>}
+
+          <div className="res-dots" aria-label="Resultado pregunta a pregunta">
+            {exam.questions.map((q, i) =>
+              answers[i] === q.correct ? (
+                <span key={i} className="y" title={`Pregunta ${i + 1}: correcta`}>
+                  <Check />
                 </span>
-              </p>
-              <p className="text-gray-500">
-                {passed ? "¡Has aprobado el test!" : "Necesitas al menos 50% para aprobar"}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-3 gap-4 mb-8">
-              <div className="bg-green-50 p-6 rounded-xl text-center">
-                <Check className="w-8 h-8 text-green-600 mx-auto mb-2" />
-                <p className="text-3xl font-bold text-green-600 mb-1">{score}</p>
-                <p className="text-sm text-gray-600">Correctas</p>
-              </div>
-              <div className="bg-red-50 p-6 rounded-xl text-center">
-                <X className="w-8 h-8 text-red-600 mx-auto mb-2" />
-                <p className="text-3xl font-bold text-red-600 mb-1">
-                  {exam.questions.length - score}
-                </p>
-                <p className="text-sm text-gray-600">Incorrectas</p>
-              </div>
-              <div className="bg-indigo-50 p-6 rounded-xl text-center">
-                <BookOpen className="w-8 h-8 text-indigo-600 mx-auto mb-2" />
-                <p className="text-3xl font-bold text-indigo-600 mb-1">
-                  {exam.questions.length}
-                </p>
-                <p className="text-sm text-gray-600">Total</p>
-              </div>
-            </div>
-
-            <div className="flex gap-4">
-              <button
-                onClick={restart}
-                className="flex-1 bg-indigo-600 text-white py-4 px-6 rounded-xl hover:bg-indigo-700 transition-colors font-semibold flex items-center justify-center gap-3 shadow-lg hover:shadow-xl"
-              >
-                <RotateCcw className="w-5 h-5" />
-                Reintentar examen
-              </button>
-              {exam.questions.some((q, i) => answers[i] !== q.correct) && (
-                <button
-                  onClick={() => {
-                    const wrong = exam.questions.filter((q, i) => answers[i] !== q.correct);
-                    beginRun("__falladas", "Repaso de falladas", wrong);
-                  }}
-                  className="flex-1 bg-orange-500 text-white py-4 px-6 rounded-xl hover:bg-orange-600 transition-colors font-semibold shadow-lg hover:shadow-xl"
-                >
-                  Repasar solo las falladas
-                </button>
-              )}
-              <button
-                onClick={() => setSelectedExam(null)}
-                className="flex-1 bg-gray-600 text-white py-4 px-6 rounded-xl hover:bg-gray-700 transition-colors font-semibold shadow-lg hover:shadow-xl"
-              >
-                Elegir otro examen
-              </button>
-            </div>
+              ) : (
+                <span key={i} className="n" title={`Pregunta ${i + 1}: fallada`}>
+                  <X />
+                </span>
+              )
+            )}
           </div>
-        </div>
-      </div>
+
+          <div className="actions">
+            <button className="btn primary" onClick={restart}>
+              <RotateCcw /> Reintentar
+            </button>
+            {hasWrong && (
+              <button
+                className="btn"
+                onClick={() => {
+                  const wrong = exam.questions.filter((q, i) => answers[i] !== q.correct);
+                  beginRun("__falladas", "Repaso de falladas", wrong);
+                }}
+              >
+                Repasar solo las falladas
+              </button>
+            )}
+            <button className="btn" onClick={() => setSelectedExam(null)}>
+              Elegir otra estación
+            </button>
+          </div>
+        </section>
+      </main>
     );
   }
 
+  const isLast = currentQuestion === exam.questions.length - 1;
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 p-6">
-      <div className="max-w-5xl mx-auto">
-        <div className="bg-white rounded-2xl shadow-2xl overflow-hidden">
-          {/* Header */}
-          <div className="bg-gradient-to-r from-indigo-600 to-purple-600 p-8 text-white">
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="text-3xl font-bold">{exam.name}</h2>
-              <button
-                onClick={() => setSelectedExam(null)}
-                className="text-white/90 hover:text-white font-semibold flex items-center gap-2 bg-white/10 px-4 py-2 rounded-lg hover:bg-white/20 transition-colors"
-              >
-                <ChevronLeft className="w-5 h-5" />
-                Volver
-              </button>
-            </div>
-            
-            <div className="flex justify-between items-center text-sm mb-3">
-              <span className="bg-white/20 px-4 py-2 rounded-lg">
-                Pregunta {currentQuestion + 1} de {exam.questions.length}
-              </span>
-              <span className="bg-white/20 px-4 py-2 rounded-lg">
-                {Object.keys(answers).length} respondidas
-              </span>
-            </div>
-            
-            <div className="w-full bg-white/20 rounded-full h-3">
-              <div
-                className="bg-white h-3 rounded-full transition-all duration-500 shadow-lg"
-                style={{
-                  width: `${((currentQuestion + 1) / exam.questions.length) * 100}%`
-                }}
-              />
-            </div>
-          </div>
-
-          {/* Question Content */}
-          <div className="p-10">
-            {currentQ.unverified && (
-              <p className="inline-block mb-4 text-sm font-semibold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">
-                ⚠ Respuesta sin verificar
-              </p>
-            )}
-            <h3 className="text-2xl font-bold text-gray-800 mb-8 leading-relaxed">
-              {currentQ.q}
-            </h3>
-            
-            {currentQ.image && (
-              <div className="mb-8 flex justify-center">
-                <img 
-                  src={currentQ.image} 
-                  alt="Código de ejemplo" 
-                  className="max-w-full h-auto rounded-lg shadow-lg border-2 border-gray-200"
-                />
-              </div>
-            )}
-            
-            <div className="space-y-4 mb-8">
-              {currentQ.options.map((option, i) => {
-                const isSelected = answers[currentQuestion] === i;
-                const isCorrectOption = i === currentQ.correct;
-                const showCorrect = showExplanation && isCorrectOption;
-                const showIncorrect = showExplanation && isSelected && !isCorrectOption;
-
-                return (
-                  <button
-                    key={i}
-                    onClick={() => handleAnswerSelect(currentQuestion, i)}
-                    disabled={showExplanation}
-                    className={`w-full text-left p-6 rounded-xl border-2 transition-all ${
-                      showCorrect
-                        ? "border-green-500 bg-green-50 shadow-lg"
-                        : showIncorrect
-                        ? "border-red-500 bg-red-50 shadow-lg"
-                        : isSelected
-                        ? "border-indigo-600 bg-indigo-50 shadow-md scale-105"
-                        : "border-gray-200 hover:border-indigo-300 hover:bg-gray-50 hover:shadow-md"
-                    } ${showExplanation ? 'cursor-not-allowed' : 'cursor-pointer'}`}
-                  >
-                    <div className="flex items-start gap-4">
-                      <span
-                        className={`flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full font-bold text-lg ${
-                          showCorrect
-                            ? "bg-green-500 text-white"
-                            : showIncorrect
-                            ? "bg-red-500 text-white"
-                            : isSelected
-                            ? "bg-indigo-600 text-white"
-                            : "bg-gray-200 text-gray-700"
-                        }`}
-                      >
-                        {String.fromCharCode(65 + i)}
-                      </span>
-                      <span className={`flex-1 text-lg ${isSelected && !showExplanation ? 'font-semibold' : ''}`}>
-                        {option}
-                      </span>
-                      {showCorrect && (
-                        <Check className="w-6 h-6 text-green-600 flex-shrink-0" />
-                      )}
-                      {showIncorrect && (
-                        <X className="w-6 h-6 text-red-600 flex-shrink-0" />
-                      )}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Explanation */}
-            {showExplanation && (
-              <div className={`p-6 rounded-xl border-l-4 mb-8 ${
-                isCorrect 
-                  ? 'bg-green-50 border-green-500' 
-                  : 'bg-orange-50 border-orange-500'
-              }`}>
-                <div className="flex items-start gap-3 mb-3">
-                  {isCorrect ? (
-                    <Check className="w-6 h-6 text-green-600 flex-shrink-0 mt-1" />
-                  ) : (
-                    <X className="w-6 h-6 text-orange-600 flex-shrink-0 mt-1" />
-                  )}
-                  <div>
-                    <h4 className={`text-lg font-bold mb-2 ${
-                      isCorrect ? 'text-green-800' : 'text-orange-800'
-                    }`}>
-                      {isCorrect ? '¡Correcto!' : 'Respuesta incorrecta'}
-                    </h4>
-                    <p className="text-gray-700 leading-relaxed">
-                      <strong>Respuesta correcta:</strong> {String.fromCharCode(65 + currentQ.correct)}) {currentQ.options[currentQ.correct]}
-                    </p>
-                  </div>
-                </div>
-                <div className="ml-9 mt-4 p-4 bg-white rounded-lg">
-                  <p className="text-gray-700 leading-relaxed">
-                    <strong className="text-indigo-600">📖 Explicación:</strong> {currentQ.explanation}
-                  </p>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Navigation */}
-          <div className="bg-gray-50 p-8 flex justify-between items-center border-t-2 border-gray-100">
-            <button
-              onClick={previousQuestion}
-              disabled={currentQuestion === 0}
-              className="bg-gray-600 text-white py-3 px-8 rounded-xl hover:bg-gray-700 transition-colors font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 shadow-md hover:shadow-lg"
-            >
-              <ChevronLeft className="w-5 h-5" />
-              Anterior
-            </button>
-
-            <div className="flex gap-4">
-              {!showExplanation && isAnswered && (
-                <button
-                  onClick={checkAnswer}
-                  className="bg-green-600 text-white py-3 px-8 rounded-xl hover:bg-green-700 transition-colors font-semibold flex items-center gap-2 shadow-md hover:shadow-lg"
-                >
-                  <Check className="w-5 h-5" />
-                  Comprobar
-                </button>
-              )}
-
-              {showExplanation && currentQuestion < exam.questions.length - 1 && (
-                <button
-                  onClick={nextQuestion}
-                  className="bg-indigo-600 text-white py-3 px-8 rounded-xl hover:bg-indigo-700 transition-colors font-semibold flex items-center gap-2 shadow-md hover:shadow-lg"
-                >
-                  Siguiente
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              )}
-
-              {showExplanation && currentQuestion === exam.questions.length - 1 && allQuestionsAnswered && (
-                <button
-                  onClick={handleSubmit}
-                  className="bg-purple-600 text-white py-3 px-8 rounded-xl hover:bg-purple-700 transition-colors font-semibold flex items-center gap-2 shadow-md hover:shadow-lg"
-                >
-                  <Award className="w-5 h-5" />
-                  Ver Resultados
-                </button>
-              )}
-            </div>
-          </div>
+    <main className="app ls has-dock" style={lineVars(selectedSubject)}>
+      <div className="qtop">
+        <div className="qtop-row">
+          <button
+            className="btn ghost"
+            onClick={() => setSelectedExam(null)}
+            aria-label="Salir del test"
+            style={{ padding: "0 10px" }}
+          >
+            <ChevronLeft />
+          </button>
+          <span className="name">{exam.name}</span>
+          <span className="count tnum">
+            {currentQuestion + 1} / {exam.questions.length}
+          </span>
+        </div>
+        <div className="seg" aria-hidden="true">
+          {exam.questions.map((_, i) => (
+            <i
+              key={i}
+              className={i === currentQuestion ? "now" : answers[i] !== undefined ? "done" : ""}
+            />
+          ))}
         </div>
       </div>
-    </div>
+
+      <section className="qcard">
+        {currentQ.unverified && (
+          <p className="unv">
+            <AlertTriangle /> Respuesta sin verificar
+          </p>
+        )}
+        <h2 className="qtext">{currentQ.q}</h2>
+
+        {currentQ.image && <img className="qimg" src={currentQ.image} alt="Imagen de la pregunta" />}
+
+        <div className="opts" role="group" aria-label="Opciones">
+          {currentQ.options.map((option, i) => {
+            const isSelected = answers[currentQuestion] === i;
+            const showCorrect = showExplanation && i === currentQ.correct;
+            const showIncorrect = showExplanation && isSelected && i !== currentQ.correct;
+            const cls = showCorrect ? "ok" : showIncorrect ? "ko" : isSelected ? "sel" : "";
+            return (
+              <button
+                key={i}
+                className={`opt ${cls}`}
+                onClick={() => handleAnswerSelect(currentQuestion, i)}
+                disabled={showExplanation}
+                aria-pressed={isSelected}
+              >
+                <span className="letter">{letterOf(i)}</span>
+                <span className="label">{cleanOption(option)}</span>
+                {showCorrect && <Check className="mark" aria-label="Correcta" />}
+                {showIncorrect && <X className="mark" aria-label="Incorrecta" />}
+              </button>
+            );
+          })}
+        </div>
+
+        {showExplanation && (
+          <div className={`expl ${isCorrect ? "good" : "bad"}`} role="status">
+            <div className="verdict">
+              {isCorrect ? <Check /> : <X />}
+              {isCorrect ? "¡Correcto!" : "Respuesta incorrecta"}
+            </div>
+            <p className="answer">
+              Correcta: {letterOf(currentQ.correct)}) {cleanOption(currentQ.options[currentQ.correct])}
+            </p>
+            {currentQ.explanation && <p className="why">{currentQ.explanation}</p>}
+          </div>
+        )}
+      </section>
+
+      <div className="dock">
+        <div className="dock-in">
+          <button className="btn" onClick={previousQuestion} disabled={currentQuestion === 0}>
+            <ChevronLeft /> Anterior
+          </button>
+          {!showExplanation ? (
+            <button className="btn primary" onClick={checkAnswer} disabled={!isAnswered}>
+              <Check /> Comprobar
+            </button>
+          ) : !isLast ? (
+            <button className="btn primary" onClick={nextQuestion}>
+              Siguiente <ChevronRight />
+            </button>
+          ) : (
+            <button className="btn primary" onClick={handleSubmit} disabled={!allQuestionsAnswered}>
+              <Flag /> Ver resultado
+            </button>
+          )}
+        </div>
+      </div>
+    </main>
   );
 };
 
